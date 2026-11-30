@@ -4,8 +4,8 @@ from animation_tools.scene_animation import *
 videoWidth = 3840
 videoHeight = 2160
 fps = 30
-videoDuration = 40
-sceneAnimator = SceneAnimation(videoWidth=videoWidth, videoHeight=videoHeight, fps=fps, videoDuration=videoDuration, outputFile='1a-video_structure.mp4')
+videoDuration = 35
+sceneAnimator = SceneAnimation(videoWidth=videoWidth, videoHeight=videoHeight, fps=fps, videoDuration=videoDuration, outputFile='2.1.mp4')
 
 # Animation primitives
 # Table
@@ -35,9 +35,9 @@ column1cContents = Text(text="around", org=[0.2,0.43], fontFace=cv2.FONT_HERSHEY
 column2aContents = Text(text="i. User input into game", org=[0.4,0.35], fontFace=cv2.FONT_HERSHEY_TRIPLEX, fontScale=2, colour=(255,255,255), drawProportion=0, progressiveDrawMode='letterByLetter', insertCursorThickness=10, frameWidth=videoWidth, frameHeight=videoHeight)
 column2bContents = Text(text="ii. Determining what", org=[0.4,0.40], fontFace=cv2.FONT_HERSHEY_TRIPLEX, fontScale=2, colour=(255,255,255), drawProportion=0, progressiveDrawMode='letterByLetter', insertCursorThickness=10, frameWidth=videoWidth, frameHeight=videoHeight)
 column2cContents = Text(text="moves the robot makes", org=[0.4,0.43], fontFace=cv2.FONT_HERSHEY_TRIPLEX, fontScale=2, colour=(255,255,255), drawProportion=0, progressiveDrawMode='letterByLetter', insertCursorThickness=10, frameWidth=videoWidth, frameHeight=videoHeight)
-column2dContents = Text(text="iii. How to get pieces from", org=[0.4,0.48], fontFace=cv2.FONT_HERSHEY_TRIPLEX, fontScale=2, colour=(255,255,255), drawProportion=0, progressiveDrawMode='letterByLetter', insertCursorThickness=10, frameWidth=videoWidth, frameHeight=videoHeight)
-column2eContents = Text(text="from one location to", org=[0.4,0.51], fontFace=cv2.FONT_HERSHEY_TRIPLEX, fontScale=2, colour=(255,255,255), drawProportion=0, progressiveDrawMode='letterByLetter', insertCursorThickness=10, frameWidth=videoWidth, frameHeight=videoHeight)
-column2fContents = Text(text="another", org=[0.4,0.54], fontFace=cv2.FONT_HERSHEY_TRIPLEX, fontScale=2, colour=(255,255,255), drawProportion=0, progressiveDrawMode='letterByLetter', insertCursorThickness=10, frameWidth=videoWidth, frameHeight=videoHeight)
+column2dContents = Text(text="iii. How to move pieces to", org=[0.4,0.48], fontFace=cv2.FONT_HERSHEY_TRIPLEX, fontScale=2, colour=(255,255,255), drawProportion=0, progressiveDrawMode='letterByLetter', insertCursorThickness=10, frameWidth=videoWidth, frameHeight=videoHeight)
+column2eContents = Text(text="get board into a", org=[0.4,0.51], fontFace=cv2.FONT_HERSHEY_TRIPLEX, fontScale=2, colour=(255,255,255), drawProportion=0, progressiveDrawMode='letterByLetter', insertCursorThickness=10, frameWidth=videoWidth, frameHeight=videoHeight)
+column2fContents = Text(text="desired position", org=[0.4,0.54], fontFace=cv2.FONT_HERSHEY_TRIPLEX, fontScale=2, colour=(255,255,255), drawProportion=0, progressiveDrawMode='letterByLetter', insertCursorThickness=10, frameWidth=videoWidth, frameHeight=videoHeight)
 # Column 3
 column3aContents = Text(text="i. How all the robotic and", org=[0.6,0.35], fontFace=cv2.FONT_HERSHEY_TRIPLEX, fontScale=2, colour=(255,255,255), drawProportion=0, progressiveDrawMode='letterByLetter', insertCursorThickness=10, frameWidth=videoWidth, frameHeight=videoHeight)
 column3bContents = Text(text="software components", org=[0.6,0.38], fontFace=cv2.FONT_HERSHEY_TRIPLEX, fontScale=2, colour=(255,255,255), drawProportion=0, progressiveDrawMode='letterByLetter', insertCursorThickness=10, frameWidth=videoWidth, frameHeight=videoHeight)
@@ -53,7 +53,7 @@ column4bContents = Text(text="robotic chess board", org=[0.8,0.38], fontFace=cv2
 # Animations
 # Heading ################################################################################################################
 drawHeadingStartTime = 0
-drawHeadingEndTime = 1
+drawHeadingEndTime = 1.51
 
 drawHeading = PrimitiveAnimation(startLocation=[0.0,0.0], endLocation=[0.0, 0.0], startDrawProportion=0, endDrawProportion=1, startTime=drawHeadingStartTime, endTime=drawHeadingEndTime, fps=fps, frameWidth=videoWidth, frameHeight=videoHeight)
 drawHeading.addPrimitive(tableTitle)
@@ -63,8 +63,8 @@ holdHeading.addPrimitive(tableTitle)
 
 
 # Table ################################################################################################################
-tableLineStartTime = 1
-tableLineEndTime = 2
+tableLineStartTime = 1.51
+tableLineEndTime = 3
 offsetBetweenLines = 0.2
 
 drawLine1 = PrimitiveAnimation(startLocation=[0.0,0.0], endLocation=[0.0, 0.0], startDrawProportion=0, endDrawProportion=1, startTime=tableLineStartTime, endTime=tableLineEndTime, fps=fps, frameWidth=videoWidth, frameHeight=videoHeight)
@@ -123,13 +123,16 @@ holdLine4.addPrimitive(line4)
 
 
 # Table Contents ################################################################################################################
-column1HeadingStartTime = 4
-column2HeadingStartTime = 4
-column3aHeadingStartTime = 4
-column3bHeadingStartTime = 4
-column4HeadingStartTime = 4
 
-columnHeadingDrawDuration = 2
+columnHeadingDrawDuration = 1
+
+column1HeadingStartTime = 2
+column2HeadingStartTime = 2
+column3aHeadingStartTime = 2
+column3bHeadingStartTime = column3aHeadingStartTime + columnHeadingDrawDuration
+column4HeadingStartTime = 2
+
+
 
 drawColumn1Heading = PrimitiveAnimation(startLocation=[0.0,0.0], endLocation=[0.0, 0.0], startDrawProportion=0, endDrawProportion=1, startTime=column1HeadingStartTime, endTime=column1HeadingStartTime + columnHeadingDrawDuration, fps=fps, frameWidth=videoWidth, frameHeight=videoHeight)
 drawColumn1Heading.addPrimitive(column1Heading)
@@ -142,23 +145,24 @@ drawColumn3bHeading.addPrimitive(column3bHeading)
 drawColumn4Heading = PrimitiveAnimation(startLocation=[0.0,0.0], endLocation=[0.0, 0.0], startDrawProportion=0, endDrawProportion=1, startTime=column4HeadingStartTime, endTime=column4HeadingStartTime + columnHeadingDrawDuration, fps=fps, frameWidth=videoWidth, frameHeight=videoHeight)
 drawColumn4Heading.addPrimitive(column4Heading)
 
+columnContentDrawDuration = 1
 
-column1aContentsStartTime = 4
-column1bContentsStartTime = 6
-column1cContentsStartTime = 8
-column2aContentsStartTime = 10
-column2bContentsStartTime = 12
-column2cContentsStartTime = 14
-column2dContentsStartTime = 16
-column2eContentsStartTime = 18
-column2fContentsStartTime = 20
-column3aContentsStartTime = 22
-column3bContentsStartTime = 24
-column3cContentsStartTime = 26
-column4aContentsStartTime = 28
-column4bContentsStartTime = 30
+column1aContentsStartTime = 6.04
+column1bContentsStartTime = 8.00
+column1cContentsStartTime = column1bContentsStartTime + columnContentDrawDuration
+column2aContentsStartTime = 13.81
+column2bContentsStartTime = 17
+column2cContentsStartTime = column2bContentsStartTime + columnContentDrawDuration
+column2dContentsStartTime = 18.81
+column2eContentsStartTime = column2dContentsStartTime + columnContentDrawDuration
+column2fContentsStartTime = column2eContentsStartTime + columnContentDrawDuration
+column3aContentsStartTime = 22.62
+column3bContentsStartTime = column3aContentsStartTime + columnContentDrawDuration
+column3cContentsStartTime = column3bContentsStartTime + columnContentDrawDuration
+column4aContentsStartTime = 28.5
+column4bContentsStartTime = column4aContentsStartTime + columnContentDrawDuration
 
-columnContentDrawDuration = 2
+
 
 drawColumn1aContents = PrimitiveAnimation(startLocation=[0.0,0.0], endLocation=[0.0, 0.0], startDrawProportion=0, endDrawProportion=1, startTime=column1aContentsStartTime, endTime=column1aContentsStartTime + columnContentDrawDuration, fps=fps, frameWidth=videoWidth, frameHeight=videoHeight)
 drawColumn1aContents.addPrimitive(column1aContents)
@@ -190,45 +194,45 @@ drawColumn4bContents = PrimitiveAnimation(startLocation=[0.0,0.0], endLocation=[
 drawColumn4bContents.addPrimitive(column4bContents)
 
 
-holdColumn1Heading = PrimitiveAnimation(startLocation=[0.0,0.0], endLocation=[0.0, 0.0], startDrawProportion=0, endDrawProportion=1, startTime=column1HeadingStartTime + columnHeadingDrawDuration, endTime=videoDuration, fps=fps, frameWidth=videoWidth, frameHeight=videoHeight)
+holdColumn1Heading = PrimitiveAnimation(startLocation=[0.0,0.0], endLocation=[0.0, 0.0], startDrawProportion=1, endDrawProportion=1, startTime=column1HeadingStartTime + columnHeadingDrawDuration, endTime=videoDuration, fps=fps, frameWidth=videoWidth, frameHeight=videoHeight)
 holdColumn1Heading.addPrimitive(column1Heading)
-holdColumn2Heading = PrimitiveAnimation(startLocation=[0.0,0.0], endLocation=[0.0, 0.0], startDrawProportion=0, endDrawProportion=1, startTime=column1HeadingStartTime + columnHeadingDrawDuration, endTime=videoDuration, fps=fps, frameWidth=videoWidth, frameHeight=videoHeight)
+holdColumn2Heading = PrimitiveAnimation(startLocation=[0.0,0.0], endLocation=[0.0, 0.0], startDrawProportion=1, endDrawProportion=1, startTime=column1HeadingStartTime + columnHeadingDrawDuration, endTime=videoDuration, fps=fps, frameWidth=videoWidth, frameHeight=videoHeight)
 holdColumn2Heading.addPrimitive(column2Heading)
-holdColumn3aHeading = PrimitiveAnimation(startLocation=[0.0,0.0], endLocation=[0.0, 0.0], startDrawProportion=0, endDrawProportion=1, startTime=column1HeadingStartTime + columnHeadingDrawDuration, endTime=videoDuration, fps=fps, frameWidth=videoWidth, frameHeight=videoHeight)
+holdColumn3aHeading = PrimitiveAnimation(startLocation=[0.0,0.0], endLocation=[0.0, 0.0], startDrawProportion=1, endDrawProportion=1, startTime=column1HeadingStartTime + columnHeadingDrawDuration, endTime=videoDuration, fps=fps, frameWidth=videoWidth, frameHeight=videoHeight)
 holdColumn3aHeading.addPrimitive(column3aHeading)
-holdColumn3bHeading = PrimitiveAnimation(startLocation=[0.0,0.0], endLocation=[0.0, 0.0], startDrawProportion=0, endDrawProportion=1, startTime=column1HeadingStartTime + columnHeadingDrawDuration, endTime=videoDuration, fps=fps, frameWidth=videoWidth, frameHeight=videoHeight)
+holdColumn3bHeading = PrimitiveAnimation(startLocation=[0.0,0.0], endLocation=[0.0, 0.0], startDrawProportion=1, endDrawProportion=1, startTime=column1HeadingStartTime + columnHeadingDrawDuration, endTime=videoDuration, fps=fps, frameWidth=videoWidth, frameHeight=videoHeight)
 holdColumn3bHeading.addPrimitive(column3bHeading)
-holdColumn4Heading = PrimitiveAnimation(startLocation=[0.0,0.0], endLocation=[0.0, 0.0], startDrawProportion=0, endDrawProportion=1, startTime=column1HeadingStartTime + columnHeadingDrawDuration, endTime=videoDuration, fps=fps, frameWidth=videoWidth, frameHeight=videoHeight)
+holdColumn4Heading = PrimitiveAnimation(startLocation=[0.0,0.0], endLocation=[0.0, 0.0], startDrawProportion=1, endDrawProportion=1, startTime=column1HeadingStartTime + columnHeadingDrawDuration, endTime=videoDuration, fps=fps, frameWidth=videoWidth, frameHeight=videoHeight)
 holdColumn4Heading.addPrimitive(column4Heading)
 
 
-holdColumn1aContents = PrimitiveAnimation(startLocation=[0.0,0.0], endLocation=[0.0, 0.0], startDrawProportion=0, endDrawProportion=1, startTime=column1aContentsStartTime + columnContentDrawDuration, endTime=videoDuration, fps=fps, frameWidth=videoWidth, frameHeight=videoHeight)
+holdColumn1aContents = PrimitiveAnimation(startLocation=[0.0,0.0], endLocation=[0.0, 0.0], startDrawProportion=1, endDrawProportion=1, startTime=column1aContentsStartTime + columnContentDrawDuration, endTime=videoDuration, fps=fps, frameWidth=videoWidth, frameHeight=videoHeight)
 holdColumn1aContents.addPrimitive(column1aContents)
-holdColumn1bContents = PrimitiveAnimation(startLocation=[0.0,0.0], endLocation=[0.0, 0.0], startDrawProportion=0, endDrawProportion=1, startTime=column1bContentsStartTime + columnContentDrawDuration, endTime=videoDuration, fps=fps, frameWidth=videoWidth, frameHeight=videoHeight)
+holdColumn1bContents = PrimitiveAnimation(startLocation=[0.0,0.0], endLocation=[0.0, 0.0], startDrawProportion=1, endDrawProportion=1, startTime=column1bContentsStartTime + columnContentDrawDuration, endTime=videoDuration, fps=fps, frameWidth=videoWidth, frameHeight=videoHeight)
 holdColumn1bContents.addPrimitive(column1bContents)
-holdColumn1cContents = PrimitiveAnimation(startLocation=[0.0,0.0], endLocation=[0.0, 0.0], startDrawProportion=0, endDrawProportion=1, startTime=column1cContentsStartTime + columnContentDrawDuration, endTime=videoDuration, fps=fps, frameWidth=videoWidth, frameHeight=videoHeight)
+holdColumn1cContents = PrimitiveAnimation(startLocation=[0.0,0.0], endLocation=[0.0, 0.0], startDrawProportion=1, endDrawProportion=1, startTime=column1cContentsStartTime + columnContentDrawDuration, endTime=videoDuration, fps=fps, frameWidth=videoWidth, frameHeight=videoHeight)
 holdColumn1cContents.addPrimitive(column1cContents)
-holdColumn2aContents = PrimitiveAnimation(startLocation=[0.0,0.0], endLocation=[0.0, 0.0], startDrawProportion=0, endDrawProportion=1, startTime=column2aContentsStartTime + columnContentDrawDuration, endTime=videoDuration, fps=fps, frameWidth=videoWidth, frameHeight=videoHeight)
+holdColumn2aContents = PrimitiveAnimation(startLocation=[0.0,0.0], endLocation=[0.0, 0.0], startDrawProportion=1, endDrawProportion=1, startTime=column2aContentsStartTime + columnContentDrawDuration, endTime=videoDuration, fps=fps, frameWidth=videoWidth, frameHeight=videoHeight)
 holdColumn2aContents.addPrimitive(column2aContents)
-holdColumn2bContents = PrimitiveAnimation(startLocation=[0.0,0.0], endLocation=[0.0, 0.0], startDrawProportion=0, endDrawProportion=1, startTime=column2bContentsStartTime + columnContentDrawDuration, endTime=videoDuration, fps=fps, frameWidth=videoWidth, frameHeight=videoHeight)
+holdColumn2bContents = PrimitiveAnimation(startLocation=[0.0,0.0], endLocation=[0.0, 0.0], startDrawProportion=1, endDrawProportion=1, startTime=column2bContentsStartTime + columnContentDrawDuration, endTime=videoDuration, fps=fps, frameWidth=videoWidth, frameHeight=videoHeight)
 holdColumn2bContents.addPrimitive(column2bContents)
-holdColumn2cContents = PrimitiveAnimation(startLocation=[0.0,0.0], endLocation=[0.0, 0.0], startDrawProportion=0, endDrawProportion=1, startTime=column2cContentsStartTime + columnContentDrawDuration, endTime=videoDuration, fps=fps, frameWidth=videoWidth, frameHeight=videoHeight)
+holdColumn2cContents = PrimitiveAnimation(startLocation=[0.0,0.0], endLocation=[0.0, 0.0], startDrawProportion=1, endDrawProportion=1, startTime=column2cContentsStartTime + columnContentDrawDuration, endTime=videoDuration, fps=fps, frameWidth=videoWidth, frameHeight=videoHeight)
 holdColumn2cContents.addPrimitive(column2cContents)
-holdColumn2dContents = PrimitiveAnimation(startLocation=[0.0,0.0], endLocation=[0.0, 0.0], startDrawProportion=0, endDrawProportion=1, startTime=column2dContentsStartTime + columnContentDrawDuration, endTime=videoDuration, fps=fps, frameWidth=videoWidth, frameHeight=videoHeight)
+holdColumn2dContents = PrimitiveAnimation(startLocation=[0.0,0.0], endLocation=[0.0, 0.0], startDrawProportion=1, endDrawProportion=1, startTime=column2dContentsStartTime + columnContentDrawDuration, endTime=videoDuration, fps=fps, frameWidth=videoWidth, frameHeight=videoHeight)
 holdColumn2dContents.addPrimitive(column2dContents)
-holdColumn2eContents = PrimitiveAnimation(startLocation=[0.0,0.0], endLocation=[0.0, 0.0], startDrawProportion=0, endDrawProportion=1, startTime=column2eContentsStartTime + columnContentDrawDuration, endTime=videoDuration, fps=fps, frameWidth=videoWidth, frameHeight=videoHeight)
+holdColumn2eContents = PrimitiveAnimation(startLocation=[0.0,0.0], endLocation=[0.0, 0.0], startDrawProportion=1, endDrawProportion=1, startTime=column2eContentsStartTime + columnContentDrawDuration, endTime=videoDuration, fps=fps, frameWidth=videoWidth, frameHeight=videoHeight)
 holdColumn2eContents.addPrimitive(column2eContents)
-holdColumn2fContents = PrimitiveAnimation(startLocation=[0.0,0.0], endLocation=[0.0, 0.0], startDrawProportion=0, endDrawProportion=1, startTime=column2fContentsStartTime + columnContentDrawDuration, endTime=videoDuration, fps=fps, frameWidth=videoWidth, frameHeight=videoHeight)
+holdColumn2fContents = PrimitiveAnimation(startLocation=[0.0,0.0], endLocation=[0.0, 0.0], startDrawProportion=1, endDrawProportion=1, startTime=column2fContentsStartTime + columnContentDrawDuration, endTime=videoDuration, fps=fps, frameWidth=videoWidth, frameHeight=videoHeight)
 holdColumn2fContents.addPrimitive(column2fContents)
-holdColumn3aContents = PrimitiveAnimation(startLocation=[0.0,0.0], endLocation=[0.0, 0.0], startDrawProportion=0, endDrawProportion=1, startTime=column3aContentsStartTime + columnContentDrawDuration, endTime=videoDuration, fps=fps, frameWidth=videoWidth, frameHeight=videoHeight)
+holdColumn3aContents = PrimitiveAnimation(startLocation=[0.0,0.0], endLocation=[0.0, 0.0], startDrawProportion=1, endDrawProportion=1, startTime=column3aContentsStartTime + columnContentDrawDuration, endTime=videoDuration, fps=fps, frameWidth=videoWidth, frameHeight=videoHeight)
 holdColumn3aContents.addPrimitive(column3aContents)
-holdColumn3bContents = PrimitiveAnimation(startLocation=[0.0,0.0], endLocation=[0.0, 0.0], startDrawProportion=0, endDrawProportion=1, startTime=column3bContentsStartTime + columnContentDrawDuration, endTime=videoDuration, fps=fps, frameWidth=videoWidth, frameHeight=videoHeight)
+holdColumn3bContents = PrimitiveAnimation(startLocation=[0.0,0.0], endLocation=[0.0, 0.0], startDrawProportion=1, endDrawProportion=1, startTime=column3bContentsStartTime + columnContentDrawDuration, endTime=videoDuration, fps=fps, frameWidth=videoWidth, frameHeight=videoHeight)
 holdColumn3bContents.addPrimitive(column3bContents)
-holdColumn3cContents = PrimitiveAnimation(startLocation=[0.0,0.0], endLocation=[0.0, 0.0], startDrawProportion=0, endDrawProportion=1, startTime=column3cContentsStartTime + columnContentDrawDuration, endTime=videoDuration, fps=fps, frameWidth=videoWidth, frameHeight=videoHeight)
+holdColumn3cContents = PrimitiveAnimation(startLocation=[0.0,0.0], endLocation=[0.0, 0.0], startDrawProportion=1, endDrawProportion=1, startTime=column3cContentsStartTime + columnContentDrawDuration, endTime=videoDuration, fps=fps, frameWidth=videoWidth, frameHeight=videoHeight)
 holdColumn3cContents.addPrimitive(column3cContents)
-holdColumn4aContents = PrimitiveAnimation(startLocation=[0.0,0.0], endLocation=[0.0, 0.0], startDrawProportion=0, endDrawProportion=1, startTime=column4aContentsStartTime + columnContentDrawDuration, endTime=videoDuration, fps=fps, frameWidth=videoWidth, frameHeight=videoHeight)
+holdColumn4aContents = PrimitiveAnimation(startLocation=[0.0,0.0], endLocation=[0.0, 0.0], startDrawProportion=1, endDrawProportion=1, startTime=column4aContentsStartTime + columnContentDrawDuration, endTime=videoDuration, fps=fps, frameWidth=videoWidth, frameHeight=videoHeight)
 holdColumn4aContents.addPrimitive(column4aContents)
-holdColumn4bContents = PrimitiveAnimation(startLocation=[0.0,0.0], endLocation=[0.0, 0.0], startDrawProportion=0, endDrawProportion=1, startTime=column4aContentsStartTime + columnContentDrawDuration, endTime=videoDuration, fps=fps, frameWidth=videoWidth, frameHeight=videoHeight)
+holdColumn4bContents = PrimitiveAnimation(startLocation=[0.0,0.0], endLocation=[0.0, 0.0], startDrawProportion=1, endDrawProportion=1, startTime=column4aContentsStartTime + columnContentDrawDuration, endTime=videoDuration, fps=fps, frameWidth=videoWidth, frameHeight=videoHeight)
 holdColumn4bContents.addPrimitive(column4bContents)
 
 
