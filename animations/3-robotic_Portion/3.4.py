@@ -7,7 +7,7 @@ fps = 30
 videoDuration = 30
 
 
-sceneAnimator = SceneAnimation(videoWidth=videoWidth, videoHeight=videoHeight, fps=fps, videoDuration=videoDuration, outputFile='2a-board_layout.mp4')
+sceneAnimator = SceneAnimation(videoWidth=videoWidth, videoHeight=videoHeight, fps=fps, videoDuration=videoDuration, outputFile='3.4.mp4')
 ########################################################################################################################
 ########################################################################################################################
 ########################################################################################################################
