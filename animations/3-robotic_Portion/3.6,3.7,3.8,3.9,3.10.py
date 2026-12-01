@@ -849,7 +849,7 @@ class Message:
         self.__videoHeight = videoHeight
         self.__fps = fps
         self.__text = Text(text=message, org=[x, y], fontFace=cv2.FONT_HERSHEY_TRIPLEX, fontScale=3,
-                      colour=(0, 0, 255), drawProportion=0, progressiveDrawMode='letterByLetter', insertCursorThickness=5,
+                      colour=(255, 255, 255), drawProportion=0, progressiveDrawMode='letterByLetter', insertCursorThickness=5,
                       frameWidth=self.__videoWidth, frameHeight=self.__videoHeight)
 
     def drawInText(self, startTime, drawDuration, holdDuration):
@@ -920,32 +920,31 @@ videoWidth = 3840
 videoHeight = 2160
 fps = 30
 videoDuration = 30
-sceneAnimator = SceneAnimation(videoWidth=videoWidth, videoHeight=videoHeight, fps=fps, videoDuration=videoDuration, outputFile='2b-2_axis_robot_and_gripper.mp4')
+sceneAnimator = SceneAnimation(videoWidth=videoWidth, videoHeight=videoHeight, fps=fps, videoDuration=videoDuration, outputFile='3.6,3.7,3.8,3.9,3.10.mp4')
 
 # Gripper Animation
 sideOnGripper = SideOnGripper(sceneAnimator=sceneAnimator, xTopLeft=0.6, yTopLeft=0.4, scale=1.5, videoWidth=videoWidth, videoHeight=videoHeight, pieceName='white_rook')
 
-gripperOffset = 18
-sideOnGripper.drawInAnimation(startTime=gripperOffset + 0, drawDuration=1, holdDuration=1)
-sideOnGripper.toggle(startTime=gripperOffset + 2, verticalDuration=0.5, clawCloseDuration=0.5, holdDuration=1)
-sideOnGripper.toggle(startTime=gripperOffset + 4, verticalDuration=0.5, clawCloseDuration=0.5, holdDuration=videoDuration)
+sideOnGripper.drawInAnimation(startTime=22.5, drawDuration=1, holdDuration=1)
+#sideOnGripper.toggle(startTime=gripperOffset + 2, verticalDuration=0.5, clawCloseDuration=0.5, holdDuration=1)
+#sideOnGripper.toggle(startTime=gripperOffset + 4, verticalDuration=0.5, clawCloseDuration=0.5, holdDuration=videoDuration)
 
 
-sideOnGripper.drawInPiece(startTime=gripperOffset + 6, drawDuration=1, holdDuration=videoDuration)
-sideOnGripper.movePiece(startTime=gripperOffset + 9,xDelta=0.1 , moveDuration=2, holdDuration=videoDuration)
+sideOnGripper.drawInPiece(startTime=22.5, drawDuration=.1, holdDuration=videoDuration)
+sideOnGripper.movePiece(startTime=25,xDelta=0.1 , moveDuration=2, holdDuration=videoDuration)
 
-sideOnGripper.moveGripper(startTime=gripperOffset + 7,xDelta=0.05 , moveDuration=1, holdDuration=videoDuration)
+sideOnGripper.moveGripper(startTime=23.5,xDelta=0.05 , moveDuration=1, holdDuration=videoDuration)
 
-sideOnGripper.toggle(startTime=gripperOffset + 8, verticalDuration=0.5, clawCloseDuration=0.5, holdDuration=videoDuration)
+sideOnGripper.toggle(startTime=24.5, verticalDuration=0.5, clawCloseDuration=0.5, holdDuration=videoDuration)
 
-sideOnGripper.moveGripper(startTime=gripperOffset + 9,xDelta=0.1 , moveDuration=2, holdDuration=videoDuration)
+sideOnGripper.moveGripper(startTime=25,xDelta=0.1 , moveDuration=2, holdDuration=videoDuration)
 
 
-sideOnGripper.toggle(startTime=gripperOffset + 11, verticalDuration=0.5, clawCloseDuration=0.5, holdDuration=videoDuration)
+sideOnGripper.toggle(startTime=27, verticalDuration=0.5, clawCloseDuration=0.5, holdDuration=videoDuration)
 
-sideOnGripper.moveGripper(startTime=gripperOffset + 12,xDelta=0.075 , moveDuration=1, holdDuration=videoDuration)
+sideOnGripper.moveGripper(startTime=27.5,xDelta=0.075 , moveDuration=1.5, holdDuration=videoDuration)
 
-sideOnGripper.drawChessBoard(startTime=gripperOffset + 6, drawDuration=1, holdDuration=videoDuration)
+sideOnGripper.drawChessBoard(startTime=22.5, drawDuration=1, holdDuration=videoDuration)
 
 
 
@@ -955,52 +954,59 @@ twoAxisRobot = TwoAxisRobotAndGripper(sceneAnimator, videoWidth, videoHeight, vi
 # Draw in the gantry
 twoAxisRobot.drawInAnimation(startTime=0, drawInDuration=1)
 # Gantry movement
-twoAxisRobot.moveGantry(startTime=1, duration=2, xGantry=60, yGantry=60)
-twoAxisRobot.moveGantry(startTime=3, duration=1, xGantry=20, yGantry=60)
-twoAxisRobot.moveGantry(startTime=4, duration=1, xGantry=60, yGantry=60)
-twoAxisRobot.moveGantry(startTime=5, duration=1, xGantry=60, yGantry=20)
-twoAxisRobot.moveGantry(startTime=6, duration=1, xGantry=60, yGantry=60)
-twoAxisRobot.moveGantry(startTime=7, duration=1, xGantry=90, yGantry=30)
-twoAxisRobot.moveGantry(startTime=8, duration=1, xGantry=60, yGantry=60)
+twoAxisRobot.moveGantry(startTime=1, duration=0.5, xGantry=60, yGantry=60)
+twoAxisRobot.moveGantry(startTime=1.5, duration=0.5, xGantry=20, yGantry=60)
+twoAxisRobot.moveGantry(startTime=2.0, duration=0.5, xGantry=60, yGantry=60)
+twoAxisRobot.moveGantry(startTime=2.5, duration=0.5, xGantry=60, yGantry=20)
+twoAxisRobot.moveGantry(startTime=3.0, duration=0.5, xGantry=60, yGantry=60)
+twoAxisRobot.moveGantry(startTime=3.5, duration=0.5, xGantry=90, yGantry=30)
+twoAxisRobot.moveGantry(startTime=4.0, duration=0.5, xGantry=60, yGantry=60)
 # Gantry movement under the board
-twoAxisRobot.moveGantry(startTime=14, duration=1, xGantry=90, yGantry=40)
-twoAxisRobot.moveGantry(startTime=15, duration=1, xGantry=70, yGantry=60)
+twoAxisRobot.moveGantry(startTime=16, duration=0.75, xGantry=90, yGantry=40)
+twoAxisRobot.moveGantry(startTime=16.75, duration=0.75, xGantry=50, yGantry=40)
+twoAxisRobot.moveGantry(startTime=17.5, duration=2 * 0.75, xGantry=90, yGantry=80)
+twoAxisRobot.moveGantry(startTime=19, duration=0.75, xGantry=50, yGantry=80)
+twoAxisRobot.moveGantry(startTime=19.75, duration=0.75, xGantry=70, yGantry=60)
 # Move entire chess board to allow showing of the gripper
-twoAxisRobot.moveEntireRobot(startTime=16, duration=2, xDelta=-0.25, yDelta=0.0)
-twoAxisRobot.moveGantry(startTime=20, duration=1, xSquare=0, ySquare=9)
-twoAxisRobot.moveGantry(startTime=21, duration=1, xSquare=2, ySquare=9)
-twoAxisRobot.moveGantry(startTime=22, duration=2, xSquare=6, ySquare=9)
-twoAxisRobot.moveGantry(startTime=25, duration=1, xSquare=9, ySquare=9)
+twoAxisRobot.moveEntireRobot(startTime=20.5, duration=2, xDelta=-0.25, yDelta=0.0)
+twoAxisRobot.moveGantry(startTime=22.5, duration=1, xSquare=0, ySquare=9)
+twoAxisRobot.moveGantry(startTime=23.5, duration=1, xSquare=2, ySquare=9)
+# pause for gripper toggle
+twoAxisRobot.moveGantry(startTime=24.5, duration=0.5, xSquare=2, ySquare=9)
+twoAxisRobot.moveGantry(startTime=25, duration=2, xSquare=6, ySquare=9)
+# pause for gripper toggle
+twoAxisRobot.moveGantry(startTime=27.0, duration=0.5, xSquare=6, ySquare=9)
+twoAxisRobot.moveGantry(startTime=27.5, duration=1.5, xSquare=9, ySquare=9)
 # Gripper Toggle
-twoAxisRobot.toggleGripper(startTime=18, duration=1)
-twoAxisRobot.toggleGripper(startTime=19, duration=1)
-twoAxisRobot.toggleGripper(startTime=22, duration=1)
-twoAxisRobot.toggleGripper(startTime=24, duration=1)
+twoAxisRobot.toggleGripper(startTime=9, duration=1)
+twoAxisRobot.toggleGripper(startTime=10.84, duration=1)
+twoAxisRobot.toggleGripper(startTime=24.5, duration=0.5)
+twoAxisRobot.toggleGripper(startTime=27, duration=0.5)
 # Drawing in the moveable piece
-twoAxisRobot.drawInMoveablePiece(startTime=18, duration=1)
+twoAxisRobot.drawInMoveablePiece(startTime=22.5, duration=.1)
 # Moving the moveable piece
-twoAxisRobot.moveMoveablePiece(startTime=19, duration=3, xSqaureDelta=0, ySqaureDelta=0)
-twoAxisRobot.moveMoveablePiece(startTime=22, duration=2, xSqaureDelta=4, ySqaureDelta=0)
+twoAxisRobot.moveMoveablePiece(startTime=22.6, duration=2.4, xSqaureDelta=0, ySqaureDelta=0)
+twoAxisRobot.moveMoveablePiece(startTime=25, duration=2, xSqaureDelta=4, ySqaureDelta=0)
 twoAxisRobot.moveMoveablePiece(startTime=22, duration=videoDuration - 22, xSqaureDelta=0, ySqaureDelta=0)
 # Fade in chess board
-twoAxisRobot.drawInChessBoard(startTime=9, boardDrawDuration=2, boardHoldDuration=2, boardSeeThroughDuration=1, boardSeeThroughHoldDuration=20)
+twoAxisRobot.drawInChessBoard(startTime=12.5, boardDrawDuration=1, boardHoldDuration=1, boardSeeThroughDuration=1, boardSeeThroughHoldDuration=20)
 
 # Label point to gripper
-gripperMessage = Message(sceneAnimator=sceneAnimator, x=0.75, y=0.5, message='Gripper', videoWidth=videoWidth, videoHeight=videoHeight, fps=fps)
-gripperMessage.drawInText(startTime=14, drawDuration=1, holdDuration=1)
-gripperMessage.drawOutText(startTime=16, vanishDuration=1)
+gripperMessage = Message(sceneAnimator=sceneAnimator, x=0.8, y=0.3, message='Gripper', videoWidth=videoWidth, videoHeight=videoHeight, fps=fps)
+gripperMessage.drawInText(startTime=4.5, drawDuration=1, holdDuration=2.22)
+gripperMessage.drawOutText(startTime=6.72, vanishDuration=1)
 
-arrow = Arrow(sceneAnimator=sceneAnimator, x1=0.75, y1=.5, x2=0.5, y2=0.5, thickness=10, colour=(255,255,255), videoWidth=videoWidth, videoHeight=videoHeight, fps=fps)
-arrow.drawInArrow(startTime=14, drawDuration=1, holdDuration=3)
+arrow = Arrow(sceneAnimator=sceneAnimator, x1=0.75, y1=.31, x2=0.5, y2=0.51, thickness=10, colour=(0,0,255), videoWidth=videoWidth, videoHeight=videoHeight, fps=fps)
+arrow.drawInArrow(startTime=4.5, drawDuration=1, holdDuration=2.22)
 
 # Label the top down and side on views
 topMessage = Message(sceneAnimator=sceneAnimator, x=0.25, y=0.1, message='Top Down View', videoWidth=videoWidth, videoHeight=videoHeight, fps=fps)
-topMessage.drawInText(startTime=14, drawDuration=1, holdDuration=1)
-topMessage.drawOutText(startTime=16, vanishDuration=1)
+topMessage.drawInText(startTime=22.5, drawDuration=1, holdDuration=videoDuration)
+#topMessage.drawOutText(startTime=16, vanishDuration=1)
 
 sideOneMessage = Message(sceneAnimator=sceneAnimator, x=0.75, y=0.1, message='Side On View', videoWidth=videoWidth, videoHeight=videoHeight, fps=fps)
-sideOneMessage.drawInText(startTime=14, drawDuration=1, holdDuration=1)
-sideOneMessage.drawOutText(startTime=16, vanishDuration=1)
+sideOneMessage.drawInText(startTime=22.5, drawDuration=1, holdDuration=videoDuration)
+#sideOneMessage.drawOutText(startTime=16, vanishDuration=1)
 
 sceneAnimator.renderAnimation()
 

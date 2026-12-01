@@ -201,7 +201,7 @@ videoHeight = int(2160)
 fps = 30
 videoDuration = 10
 sceneAnimator = SceneAnimation(videoWidth=videoWidth, videoHeight=videoHeight, fps=fps, videoDuration=videoDuration,
-                               outputFile='21.mp4')
+                               outputFile='3.21.mp4')
 
 panelVisuals = PanelVisuals(sceneAnimator=sceneAnimator, imagePath='../resources/side_on_panel.jpg', imageWidth=0.8, topLeftX=0.1, topLeftY=0.1, videoWidth=videoWidth, videoHeight=videoHeight, fps=fps)
 

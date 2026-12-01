@@ -118,7 +118,7 @@ videoHeight = int(2160)
 fps = 30
 videoDuration = 8
 sceneAnimator = SceneAnimation(videoWidth=videoWidth, videoHeight=videoHeight, fps=fps, videoDuration=videoDuration,
-                               outputFile='25.mp4')
+                               outputFile='3.25.mp4')
 
 holderVisuals = HolderVisuals(sceneAnimator=sceneAnimator, imagePath='../resources/LED_Phototransistor_Holders.jpg', imageWidth=0.5, topLeftX=0.25, topLeftY=0.1, videoWidth=videoWidth, videoHeight=videoHeight, fps=fps)
 
