@@ -4,7 +4,7 @@ from animation_tools.scene_animation import *
 videoWidth = 3840
 videoHeight = 2160
 fps = 30
-videoDuration = 30
+videoDuration = 25
 
 
 sceneAnimator = SceneAnimation(videoWidth=videoWidth, videoHeight=videoHeight, fps=fps, videoDuration=videoDuration, outputFile='3.4.mp4')
@@ -16,7 +16,7 @@ sceneAnimator = SceneAnimation(videoWidth=videoWidth, videoHeight=videoHeight, f
 squareWidth = 0.03
 squareHeight = (videoWidth / videoHeight) * squareWidth
 topLeft = [((1 - (12 * squareWidth))/ 2) + 2 * squareWidth, ((1 - (12 * squareHeight )) / 2) + 2 * squareHeight -.05]
-drawDuration = 2.2
+drawDuration = 4.5
 lightSquare = True
 
 # Dictionary to store all the piece path files
@@ -114,7 +114,7 @@ squareWidth = 0.03
 squareHeight = (videoWidth / videoHeight) * squareWidth
 topLeft = [((1 - (12 * squareWidth))/ 2) , ((1 - (12 * squareHeight )) / 2) -.05]
 drawDuration = 0.5
-drawOffsetTime = 3
+drawOffsetTime = 6
 lightSquare = True
 for i in range(11):
     startTime = (i/ 11) * drawDuration + drawOffsetTime
@@ -211,7 +211,7 @@ for enIdx, i in enumerate(range(11,0,-1)):
     sceneAnimator.addPrimitiveAnimation(chessSquareHoldAnimation)
     textEndTime = startTime+squareDrawDuration
 
-textDrawStartTime = 3
+textDrawStartTime = 6
 textDrawDuration = 0.25
 textLocation = [0.175, 0.4]
 text = Text(text="Captured Piece Storage", org=textLocation, fontFace=cv2.FONT_HERSHEY_TRIPLEX, fontScale=3, colour=(0, 0, 255), drawProportion=0, progressiveDrawMode='letterByLetter', insertCursorThickness=5, frameWidth=videoWidth, frameHeight=videoHeight)
@@ -241,7 +241,7 @@ squareWidth = 0.03
 squareHeight = (videoWidth / videoHeight) * squareWidth
 topLeft = [((1 - (12 * squareWidth))/ 2) + squareWidth , ((1 - (12 * squareHeight )) / 2) +squareHeight -.05]
 drawDuration = 0.5
-drawOffsetTime = 5
+drawOffsetTime = 8.74 + 0.5
 lightSquare = True
 textDrawStartTime = drawOffsetTime
 for i in range(10):
@@ -342,7 +342,7 @@ for enIdx, i in enumerate(range(9,0,-1)):
     sceneAnimator.addPrimitiveAnimation(chessSquareHoldAnimation)
     textEndTime = startTime + squareDrawDuration
 
-
+textEndTime = 19
 textLocation = [0.175, 0.4]
 text = Text(text="Visual Buffer", org=textLocation, fontFace=cv2.FONT_HERSHEY_TRIPLEX, fontScale=3, colour=(192,192,192), drawProportion=0, progressiveDrawMode='letterByLetter', insertCursorThickness=5, frameWidth=videoWidth, frameHeight=videoHeight)
 
@@ -363,8 +363,8 @@ sceneAnimator.addPrimitiveAnimation(textVanish)
 ########################################################################################################################
 ########################################################################################################################
 #12 * 12 grid squares label
-textDrawStartTime = 8
-textEndTime = 11
+textDrawStartTime = 19
+textEndTime = 22
 textLocation = [0.5, 0.075]
 text = Text(text="12 Squares", org=textLocation, fontFace=cv2.FONT_HERSHEY_TRIPLEX, fontScale=3, colour=(255,255,255), drawProportion=0, progressiveDrawMode='letterByLetter', insertCursorThickness=5, frameWidth=videoWidth, frameHeight=videoHeight)
 
