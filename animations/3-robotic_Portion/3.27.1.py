@@ -849,7 +849,7 @@ class Message:
         self.__videoHeight = videoHeight
         self.__fps = fps
         self.__text = Text(text=message, org=[x, y], fontFace=cv2.FONT_HERSHEY_TRIPLEX, fontScale=3,
-                      colour=(0, 0, 255), drawProportion=0, progressiveDrawMode='letterByLetter', insertCursorThickness=5,
+                      colour=(255, 255, 255), drawProportion=0, progressiveDrawMode='letterByLetter', insertCursorThickness=5,
                       frameWidth=self.__videoWidth, frameHeight=self.__videoHeight)
 
     def drawInText(self, startTime, drawDuration, holdDuration):
@@ -1041,7 +1041,7 @@ def graduallCarriageSlowDown(twoAxisRobot, startTime, duration, startX, endX, st
         else:
             yGantry = endY
 
-        print(f"t:{startTime + tCur}, x:{xGantry}, y:{yGantry}")
+        print(f"t0:{startTime + tCur},t1:{startTime + tEnd}, x:{xGantry}, y:{yGantry}")
         twoAxisRobot.moveGantry(startTime=startTime + tCur, duration=startTime + tEnd, xGantry=xGantry, yGantry=yGantry)
 
 
@@ -1058,34 +1058,34 @@ def graduallCarriageSlowDown(twoAxisRobot, startTime, duration, startX, endX, st
 videoWidth = 3840
 videoHeight = 2160
 fps = 30
-videoDuration = 10
-sceneAnimator = SceneAnimation(videoWidth=videoWidth, videoHeight=videoHeight, fps=fps, videoDuration=videoDuration, outputFile='2d-PID_explanation_i.mp4')
+videoDuration = 30
+sceneAnimator = SceneAnimation(videoWidth=videoWidth, videoHeight=videoHeight, fps=fps, videoDuration=videoDuration, outputFile='3.27.1.mp4')
 print(int(0.5))
 
 twoAxisRobot = TwoAxisRobotAndGripper(sceneAnimator, videoWidth, videoHeight, videoDuration, fps, moveablePieceName='white_rook')
 axes = NumberedAxes(sceneAnimator=sceneAnimator, topLeftX=0.07, topLeftY=0.1, videoWidth=videoWidth, videoHeight=videoHeight, fps=fps)
 
-leftRightMovement = Message(sceneAnimator=sceneAnimator, x=0.6, y=0.5, message='Carriage will only move left and right', videoWidth=videoWidth, videoHeight=videoHeight, fps=fps)
-positionMessage = Message(sceneAnimator=sceneAnimator, x=0.6, y=0.5, message='Carriage moving to x = 100', videoWidth=videoWidth, videoHeight=videoHeight, fps=fps)
+leftRightMovement = Message(sceneAnimator=sceneAnimator, x=0.75, y=0.5, message='Carriage will only move left and right', videoWidth=videoWidth, videoHeight=videoHeight, fps=fps)
+positionMessage = Message(sceneAnimator=sceneAnimator, x=0.75, y=0.5, message='Carriage moving to x = 100', videoWidth=videoWidth, videoHeight=videoHeight, fps=fps)
 
 
 # Draw in the gantry
 twoAxisRobot.drawInAnimation(startTime=0, drawInDuration=1)
-twoAxisRobot.moveGantry(startTime=1, duration=1, xGantry=20, yGantry=60)
-twoAxisRobot.moveGantry(startTime=2, duration=1, xGantry=100, yGantry=60)
-twoAxisRobot.moveGantry(startTime=3, duration=1, xGantry=20, yGantry=60)
-
-graduallCarriageSlowDown(twoAxisRobot=twoAxisRobot, startTime=4, duration=1, startX=20, endX=100, startY=60, endY=60, deltaT=0.05)
+twoAxisRobot.moveGantry(startTime=3.5, duration=1, xGantry=20, yGantry=60)
+twoAxisRobot.moveGantry(startTime=4.5, duration=2, xGantry=100, yGantry=60)
+twoAxisRobot.moveGantry(startTime=6.5, duration=2, xGantry=20, yGantry=60)
+twoAxisRobot.moveGantry(startTime=6.5, duration=17.5, xGantry=20, yGantry=60)
+graduallCarriageSlowDown(twoAxisRobot=twoAxisRobot, startTime=24, duration=1, startX=20, endX=100, startY=60, endY=60, deltaT=0.05)
 # Messages
 
-leftRightMovement.drawInText(startTime=0, drawDuration=1, holdDuration=1)
-leftRightMovement.drawOutText(startTime=2, vanishDuration=1)
+leftRightMovement.drawInText(startTime=6, drawDuration=1, holdDuration=1)
+leftRightMovement.drawOutText(startTime=7.51, vanishDuration=1)
 
-positionMessage.drawInText(startTime=7, drawDuration=1, holdDuration=1)
-positionMessage.drawOutText(startTime=9, vanishDuration=1)
+positionMessage.drawInText(startTime=24, drawDuration=1, holdDuration=2)
+positionMessage.drawOutText(startTime=videoDuration - 2, vanishDuration=1)
 
 # Axes
-axes.drawInAxes(startTime=4, drawDuration=1, holdDuration=videoDuration)
+axes.drawInAxes(startTime=0, drawDuration=1, holdDuration=videoDuration)
 
 
 sceneAnimator.renderAnimation()
