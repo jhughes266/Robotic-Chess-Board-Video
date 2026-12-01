@@ -116,15 +116,15 @@ class HolderVisuals:
 videoWidth = int(3840)
 videoHeight = int(2160)
 fps = 30
-videoDuration = 8
+videoDuration = 45
 sceneAnimator = SceneAnimation(videoWidth=videoWidth, videoHeight=videoHeight, fps=fps, videoDuration=videoDuration,
                                outputFile='3.25.mp4')
 
 holderVisuals = HolderVisuals(sceneAnimator=sceneAnimator, imagePath='../resources/LED_Phototransistor_Holders.jpg', imageWidth=0.5, topLeftX=0.25, topLeftY=0.1, videoWidth=videoWidth, videoHeight=videoHeight, fps=fps)
 
-holderVisuals.drawInHolderImage(startTime=0, drawDuration=2, holdDuration=videoDuration)
-holderVisuals.drawInHolderText(startTime=2, drawDuration=2, holdDuration=videoDuration)
-holderVisuals.drawInHolderLine(startTime=4, drawDuration=2, holdDuration=videoDuration)
+holderVisuals.drawInHolderImage(startTime=1.50, drawDuration=2, holdDuration=videoDuration)
+holderVisuals.drawInHolderText(startTime=6, drawDuration=2, holdDuration=videoDuration)
+holderVisuals.drawInHolderLine(startTime=8, drawDuration=2, holdDuration=videoDuration)
 
 
 
