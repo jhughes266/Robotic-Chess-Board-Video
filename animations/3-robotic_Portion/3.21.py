@@ -199,16 +199,16 @@ class PanelVisuals:
 videoWidth = int(3840)
 videoHeight = int(2160)
 fps = 30
-videoDuration = 10
+videoDuration = 24
 sceneAnimator = SceneAnimation(videoWidth=videoWidth, videoHeight=videoHeight, fps=fps, videoDuration=videoDuration,
                                outputFile='3.21.mp4')
 
 panelVisuals = PanelVisuals(sceneAnimator=sceneAnimator, imagePath='../resources/side_on_panel.jpg', imageWidth=0.8, topLeftX=0.1, topLeftY=0.1, videoWidth=videoWidth, videoHeight=videoHeight, fps=fps)
 
-panelVisuals.drawInPanelImage(startTime=0, drawDuration=2, holdDuration=videoDuration)
-panelVisuals.drawInColumns(startTime=2, drawDuration=2, holdDuration=videoDuration)
-panelVisuals.drawInRows(startTime=4, drawDuration=2, holdDuration=videoDuration)
-panelVisuals.drawInNumbers(startTime=6, drawDuration=2, holdDuration=videoDuration)
+panelVisuals.drawInPanelImage(startTime=0, drawDuration=1, holdDuration=videoDuration)
+panelVisuals.drawInColumns(startTime=3.2, drawDuration=2, holdDuration=videoDuration)
+panelVisuals.drawInRows(startTime=6, drawDuration=2, holdDuration=videoDuration)
+panelVisuals.drawInNumbers(startTime=14, drawDuration=2, holdDuration=videoDuration)
 
 
 
