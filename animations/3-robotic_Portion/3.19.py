@@ -847,7 +847,7 @@ class Message:
         self.__videoHeight = videoHeight
         self.__fps = fps
         self.__text = Text(text=message, org=[x, y], fontFace=cv2.FONT_HERSHEY_TRIPLEX, fontScale=3,
-                      colour=(0, 0, 255), drawProportion=0, progressiveDrawMode='letterByLetter', insertCursorThickness=5,
+                      colour=(255, 255, 255), drawProportion=0, progressiveDrawMode='letterByLetter', insertCursorThickness=5,
                       frameWidth=self.__videoWidth, frameHeight=self.__videoHeight)
 
     def drawInText(self, startTime, drawDuration, holdDuration):
@@ -1004,39 +1004,42 @@ class NumberedAxes:
 videoWidth = 3840
 videoHeight = 2160
 fps = 30
-videoDuration = 10
-sceneAnimator = SceneAnimation(videoWidth=videoWidth, videoHeight=videoHeight, fps=fps, videoDuration=videoDuration, outputFile='2c-carriage_position.mp4')
+videoDuration = 25
+sceneAnimator = SceneAnimation(videoWidth=videoWidth, videoHeight=videoHeight, fps=fps, videoDuration=videoDuration, outputFile='3.19.mp4')
 
 
 twoAxisRobot = TwoAxisRobotAndGripper(sceneAnimator, videoWidth, videoHeight, videoDuration, fps, moveablePieceName='white_rook')
-xAxisMessage = Message(sceneAnimator=sceneAnimator, x=0.6, y=0.5, message='X-Axis movement', videoWidth=videoWidth, videoHeight=videoHeight, fps=fps)
-yAxisMessage = Message(sceneAnimator=sceneAnimator, x=0.6, y=0.5, message='Y-Axis movement', videoWidth=videoWidth, videoHeight=videoHeight, fps=fps)
-positionMessage = Message(sceneAnimator=sceneAnimator, x=0.6, y=0.5, message='Carriage moving to x = 100, y = 20', videoWidth=videoWidth, videoHeight=videoHeight, fps=fps)
+xAxisMessage = Message(sceneAnimator=sceneAnimator, x=0.7, y=0.4, message='X-Axis movement', videoWidth=videoWidth, videoHeight=videoHeight, fps=fps)
+yAxisMessage = Message(sceneAnimator=sceneAnimator, x=0.7, y=0.4, message='Y-Axis movement', videoWidth=videoWidth, videoHeight=videoHeight, fps=fps)
+positionMessage = Message(sceneAnimator=sceneAnimator, x=0.7, y=0.4, message='Carriage moving to x = 100, y = 20', videoWidth=videoWidth, videoHeight=videoHeight, fps=fps)
 axes = NumberedAxes(sceneAnimator=sceneAnimator, topLeftX=0.07, topLeftY=0.1, videoWidth=videoWidth, videoHeight=videoHeight, fps=fps)
 
 
 # Draw in the gantry
-twoAxisRobot.drawInAnimation(startTime=0, drawInDuration=1)
-twoAxisRobot.moveGantry(startTime=1, duration=1, xGantry=30, yGantry=60)
-twoAxisRobot.moveGantry(startTime=2, duration=1, xGantry=90, yGantry=60)
-twoAxisRobot.moveGantry(startTime=3, duration=1, xGantry=60, yGantry=60)
-twoAxisRobot.moveGantry(startTime=4, duration=1, xGantry=60, yGantry=30)
-twoAxisRobot.moveGantry(startTime=5, duration=1, xGantry=60, yGantry=90)
-twoAxisRobot.moveGantry(startTime=6, duration=1, xGantry=60, yGantry=60)
-twoAxisRobot.moveGantry(startTime=7, duration=1, xGantry=100, yGantry=100)
+twoAxisRobot.drawInAnimation(startTime=0, drawInDuration=2)
+# Left right movement
+twoAxisRobot.moveGantry(startTime=3, duration=1, xGantry=30, yGantry=60)
+twoAxisRobot.moveGantry(startTime=4, duration=1, xGantry=90, yGantry=60)
+twoAxisRobot.moveGantry(startTime=5, duration=1, xGantry=60, yGantry=60)
+# Up down movement
+twoAxisRobot.moveGantry(startTime=6, duration=1, xGantry=60, yGantry=30)
+twoAxisRobot.moveGantry(startTime=7, duration=1, xGantry=60, yGantry=90)
+twoAxisRobot.moveGantry(startTime=8, duration=1, xGantry=60, yGantry=60)
+# Movement to a specific location
+twoAxisRobot.moveGantry(startTime=17, duration=1, xGantry=100, yGantry=100)
 
 # Messages
-xAxisMessage.drawInText(startTime=0, drawDuration=1, holdDuration=1)
-xAxisMessage.drawOutText(startTime=2, vanishDuration=1)
+xAxisMessage.drawInText(startTime=3, drawDuration=1, holdDuration=1)
+xAxisMessage.drawOutText(startTime=5, vanishDuration=1)
 
-yAxisMessage.drawInText(startTime=3, drawDuration=1, holdDuration=1)
-yAxisMessage.drawOutText(startTime=5, vanishDuration=1)
+yAxisMessage.drawInText(startTime=6, drawDuration=1, holdDuration=1)
+yAxisMessage.drawOutText(startTime=8, vanishDuration=1)
 
-positionMessage.drawInText(startTime=7, drawDuration=1, holdDuration=1)
-positionMessage.drawOutText(startTime=9, vanishDuration=1)
+positionMessage.drawInText(startTime=17, drawDuration=1, holdDuration=videoDuration)
+#positionMessage.drawOutText(startTime=21, vanishDuration=1)
 
 # Axes
-axes.drawInAxes(startTime=0, drawDuration=1, holdDuration=videoDuration)
+axes.drawInAxes(startTime=10, drawDuration=1, holdDuration=videoDuration)
 
 
 sceneAnimator.renderAnimation()
