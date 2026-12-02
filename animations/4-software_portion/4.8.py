@@ -373,8 +373,8 @@ class Stylus:
 videoWidth = 3840
 videoHeight = 2160
 fps = 30
-videoDuration = 15
-sceneAnimator = SceneAnimation(videoWidth=videoWidth, videoHeight=videoHeight, fps=fps, videoDuration=videoDuration, outputFile='3a-basic_camera_model.mp4')
+videoDuration = 25
+sceneAnimator = SceneAnimation(videoWidth=videoWidth, videoHeight=videoHeight, fps=fps, videoDuration=videoDuration, outputFile='4.8.mp4')
 cameraImage = [[[0,0,0], [0,0,0], [0,0,0], [0,0,0], [0,0,0], [0,0,0], [0,0,0], [0,0,0], [0,0,0], [0,0,0], [0,0,0], [0,0,0], [0,0,0], [0,0,0]],
                [[0,0,0], [0,0,0], [0,0,0], [0,0,0], [0,0,0], [0,255,0], [0,255,0], [0,255,0], [0,0,0], [0,0,0], [0,0,0], [0,0,0], [0,0,0], [0,0,0]],
                [[0,0,0], [0,0,0], [0,0,0], [0,0,0], [0,0,0], [0,255,0], [0,255,0], [0,255,0], [0,0,0], [0,0,0], [0,0,0], [0,0,0], [0,0,0], [0,0,0]],
@@ -396,18 +396,20 @@ cameraModel = CameraModel(sceneAnimator=sceneAnimator, xTopLeft=.3, yTopLeft=0.5
 
 stylus = Stylus(sceneAnimator=sceneAnimator, xBottomLeft=0.7, yBottomLeft=0.65, greenTipXLength=0.025, greenTipYLength=0.1, whiteHandleYLength=0.3, videoWidth=videoWidth, videoHeight=videoHeight)
 
-stylus.drawInStylusTipAndHandle(startTime=0, drawDuration=2, holdDuration=videoDuration)
-stylus.drawInStylusLeftTip(startTime=2.1, drawDuration=.1, holdDuration=videoDuration)
-
-cameraModel.drawInLinesThroughAperture(startTime=1, drawDuration=4, holdDuration=videoDuration)
-cameraModel.drawInPixels(startTime=5, drawDuration=.1, holdDuration=5)
-cameraModel.drawInAperture(startTime=1, drawDuration=1, holdDuration=videoDuration)
-cameraModel.drawInSensorPanel(startTime=0, drawDuration=1, holdDuration=videoDuration)
 
 
+stylus.drawInStylusTipAndHandle(startTime=1, drawDuration=2, holdDuration=videoDuration)
+stylus.drawInStylusLeftTip(startTime=4, drawDuration=.1, holdDuration=videoDuration)
+
+cameraModel.drawInLinesThroughAperture(startTime=10.25, drawDuration=8.88, holdDuration=videoDuration)
+cameraModel.drawInPixels(startTime=19.13, drawDuration=.1, holdDuration=videoDuration)
+cameraModel.drawInAperture(startTime=7.85, drawDuration=1, holdDuration=videoDuration)
+cameraModel.drawInSensorPanel(startTime=18.13, drawDuration=1, holdDuration=videoDuration)
 
 
-stylus.drawInStylusRightTip(startTime=2.1, drawDuration=.1, holdDuration=videoDuration)
+
+
+stylus.drawInStylusRightTip(startTime=4, drawDuration=.1, holdDuration=videoDuration)
 
 
 
