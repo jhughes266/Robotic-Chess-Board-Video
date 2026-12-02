@@ -1089,8 +1089,8 @@ def graduallCarriageSlowDown(twoAxisRobot, startTime, duration, startX, endX, st
 videoWidth = 3840
 videoHeight = 2160
 fps = 30
-videoDuration = 90
-sceneAnimator = SceneAnimation(videoWidth=videoWidth, videoHeight=videoHeight, fps=fps, videoDuration=videoDuration, outputFile='2e-PID_explanation_ii.mp4')
+videoDuration = 105
+sceneAnimator = SceneAnimation(videoWidth=videoWidth, videoHeight=videoHeight, fps=fps, videoDuration=videoDuration, outputFile='3.28,3.29,3.30,3.31,3.32,3.33.mp4')
 
 twoAxisRobot = TwoAxisRobotAndGripper(sceneAnimator, videoWidth, videoHeight, videoDuration, fps, moveablePieceName='white_rook')
 axes = NumberedAxes(sceneAnimator=sceneAnimator, topLeftX=0.07, topLeftY=0.1, videoWidth=videoWidth, videoHeight=videoHeight, fps=fps)
@@ -1132,99 +1132,118 @@ directionAndSpeedMessage9 = Message(sceneAnimator=sceneAnimator, x=0.75, y=.55, 
 
 
 
-
+# 3.28
 twoAxisRobot.drawInAnimation(startTime=0, drawInDuration=1)
 axes.drawInAxes(startTime=0, drawDuration=1, holdDuration=videoDuration)
 twoAxisRobot.moveGantry(startTime=1, duration=1, xGantry=100, yGantry=60)
-error1.drawInText(startTime=2, drawDuration=1, holdDuration=4)
-error2.drawInText(startTime=3, drawDuration=1, holdDuration=3)
-error3.drawInText(startTime=4, drawDuration=1, holdDuration=2)
-error1.drawOutText(startTime=6,vanishDuration=1)
-error2.drawOutText(startTime=6,vanishDuration=1)
-error3.drawOutText(startTime=6,vanishDuration=1)
+error1.drawInText(startTime=4.60, drawDuration=1, holdDuration=10.66)
+error2.drawInText(startTime=9.17, drawDuration=1, holdDuration=5.59)
+error3.drawInText(startTime=13.26, drawDuration=1, holdDuration=1)
+error1.drawOutText(startTime=16.26,vanishDuration=0.5)
+error2.drawOutText(startTime=15.76,vanishDuration=0.5)
+error3.drawOutText(startTime=15.26,vanishDuration=0.5)
 
-directionMessage1.drawInText(startTime=7, drawDuration=1, holdDuration=2)
-directionMessage1.drawOutText(startTime=8, vanishDuration=1)
+currentTime = 16.26 + 0.5
+print(currentTime)
+# 3.29
+directionMessage1.drawInText(startTime=currentTime + 1.28, drawDuration=1, holdDuration=6.19 - 1 - 1.28 - 1)
+directionMessage1.drawOutText(startTime=currentTime + 6.19 - 1, vanishDuration=1)
 
-directionMessage2.drawInText(startTime=9, drawDuration=2, holdDuration=2)
-directionMessage3.drawInText(startTime=9, drawDuration=2, holdDuration=2)
-arrow.drawInArrow(startTime=11, drawDuration=1, holdDuration=2)
-directionMessage2.drawOutText(startTime=13, vanishDuration=1)
-directionMessage3.drawOutText(startTime=13, vanishDuration=1)
+directionMessage2.drawInText(startTime=currentTime + 12.50, drawDuration=2, holdDuration=(currentTime + 20.30 - 0.5) - (currentTime + 12.50 + 2))
+directionMessage3.drawInText(startTime=currentTime + 12.50 + 2, drawDuration=2, holdDuration=(currentTime + 20.30 - 1) - (currentTime + 12.50 + 2))
+arrow.drawInArrow(startTime=currentTime + 12.50 + 2, drawDuration=1, holdDuration=2)
+directionMessage2.drawOutText(startTime= currentTime + 20.30 - 0.5, vanishDuration=0.5)
+directionMessage3.drawOutText(startTime= currentTime + 20.30 - 1, vanishDuration=0.5)
 
-directionAndSpeedMessage1.drawInText(startTime=15, drawDuration=1, holdDuration=3)
-directionAndSpeedMessage2.drawInText(startTime=15, drawDuration=1, holdDuration=3)
-directionAndSpeedMessage1.drawOutText(startTime=19, vanishDuration=1)
-directionAndSpeedMessage2.drawOutText(startTime=19, vanishDuration=1)
+currentTime += 20.30
+print(currentTime)
+# 3.30
+directionAndSpeedMessage1.drawInText(startTime=currentTime + 2.00, drawDuration=1, holdDuration=(currentTime + 8.90 + 0.5) - (currentTime + 2.00 + 1))
+directionAndSpeedMessage2.drawInText(startTime=currentTime + 2.00 + 1, drawDuration=1, holdDuration=(currentTime + 8.90 ) - (currentTime + 2.00 + 1 + 1))
+directionAndSpeedMessage1.drawOutText(startTime=currentTime + 8.90 + 0.5, vanishDuration=0.5)
+directionAndSpeedMessage2.drawOutText(startTime=currentTime + 8.90, vanishDuration=0.5)
 
-twoAxisRobot.moveGantry(startTime=20, duration=2, xGantry=60, yGantry=60)
+twoAxisRobot.moveGantry(startTime=currentTime + 9.00, duration=2, xGantry=60, yGantry=60)
 
-error4.drawInText(startTime=21, drawDuration=1, holdDuration=4)
-error5.drawInText(startTime=22, drawDuration=1, holdDuration=3)
-error6.drawInText(startTime=23, drawDuration=1, holdDuration=2)
-error4.drawOutText(startTime=25,vanishDuration=1)
-error5.drawOutText(startTime=25,vanishDuration=1)
-error6.drawOutText(startTime=25,vanishDuration=1)
+currentTime += 13.00
+print(currentTime)
+# 3.31
+currentTime += 4.50 #### UPDATE THIS NEED MORE TIME FOR THE EXPLANATION AFTER RE-RECORD
+print(currentTime)
+# 3.32
+error4.drawInText(startTime=currentTime + 3.32, drawDuration=1, holdDuration= (currentTime + 3.32 + 2 + 1 + 2 + 0.5 + 0.5) - (currentTime + 3.32 + 1))
+error5.drawInText(startTime=currentTime + 3.32 + 1, drawDuration=1, holdDuration=(currentTime + 3.32 + 2 + 1 + 2 + 0.5)-(currentTime + 3.32 + 1 + 1))
+error6.drawInText(startTime=currentTime + 3.32 + 2, drawDuration=1, holdDuration=(currentTime + 3.32 + 2 + 1 + 2)-(currentTime + 3.32 + 2 + 1))
+error4.drawOutText(startTime=currentTime + 3.32 + 2 + 1 + 2 + 0.5 + 0.5,vanishDuration=0.5)
+error5.drawOutText(startTime=currentTime + 3.32 + 2 + 1 + 2 + 0.5,vanishDuration=0.5)
+error6.drawOutText(startTime=currentTime + 3.32 + 2 + 1 + 2,vanishDuration=0.5)
 
-directionAndSpeedMessage3.drawInText(startTime=26, drawDuration=1, holdDuration=3)
-directionAndSpeedMessage4.drawInText(startTime=26, drawDuration=1, holdDuration=3)
-directionAndSpeedMessage3.drawOutText(startTime=30, vanishDuration=1)
-directionAndSpeedMessage4.drawOutText(startTime=30, vanishDuration=1)
+currentTime += 3.32 + 2 + 1 + 2 + 0.5 + 0.5 + 0.5
+directionAndSpeedMessage3.drawInText(startTime=currentTime, drawDuration=1, holdDuration=(currentTime + 1 + 2 + 0.5) - (currentTime + 1))
+directionAndSpeedMessage4.drawInText(startTime=currentTime + 1, drawDuration=1, holdDuration=(currentTime + 1 + 2)-(currentTime + 1 + 1))
+directionAndSpeedMessage3.drawOutText(startTime=currentTime + 1 + 2 + 0.5, vanishDuration=0.5)
+directionAndSpeedMessage4.drawOutText(startTime=currentTime + 1 + 2, vanishDuration=0.5)
+currentTime += 1 + 2 + 0.5 + 0.5
+twoAxisRobot.moveGantry(startTime=currentTime, duration=2, xGantry=37, yGantry=60)
+currentTime += 2
+print(currentTime)
 
-twoAxisRobot.moveGantry(startTime=32, duration=2, xGantry=37, yGantry=60)
-
-
-offset = 15
-
-
-error7.drawInText(startTime=21 + offset, drawDuration=1, holdDuration=4)
-error8.drawInText(startTime=22 + offset, drawDuration=1, holdDuration=3)
-error9.drawInText(startTime=23 + offset, drawDuration=1, holdDuration=2)
-error7.drawOutText(startTime=25+ offset, vanishDuration=1)
-error8.drawOutText(startTime=25+ offset,vanishDuration=1)
-error9.drawOutText(startTime=25+ offset,vanishDuration=1)
-
-directionAndSpeedMessage5.drawInText(startTime=26+ offset, drawDuration=1, holdDuration=3)
-directionAndSpeedMessage6.drawInText(startTime=26+ offset, drawDuration=1, holdDuration=3)
-directionAndSpeedMessage5.drawOutText(startTime=30+ offset, vanishDuration=1)
-directionAndSpeedMessage6.drawOutText(startTime=30+ offset, vanishDuration=1)
-
-twoAxisRobot.moveGantry(startTime=32+ offset, duration=2, xGantry=24, yGantry=60)
-
-
-
-error10.drawInText(startTime=21 + 2*offset, drawDuration=1, holdDuration=4)
-error11.drawInText(startTime=22+ 2*offset, drawDuration=1, holdDuration=3)
-error12.drawInText(startTime=23+ 2*offset, drawDuration=1, holdDuration=2)
-error10.drawOutText(startTime=25+ 2*offset,vanishDuration=1)
-error11.drawOutText(startTime=25+ 2*offset,vanishDuration=1)
-error12.drawOutText(startTime=25+ 2*offset,vanishDuration=1)
-
-directionAndSpeedMessage7.drawInText(startTime=26+ 2*offset, drawDuration=1, holdDuration=3)
-directionAndSpeedMessage8.drawInText(startTime=26+ 2*offset, drawDuration=1, holdDuration=3)
-directionAndSpeedMessage7.drawOutText(startTime=30+ 2*offset, vanishDuration=1)
-directionAndSpeedMessage8.drawOutText(startTime=30+ 2*offset, vanishDuration=1)
-
-twoAxisRobot.moveGantry(startTime=32+ 2*offset, duration=2, xGantry=20, yGantry=60)
+#3.33.1
+currentTime += 1.28
 
 
+error7.drawInText(startTime=currentTime, drawDuration=1, holdDuration=1 + 1 + 1 + 0.5 + 0.5)
+error8.drawInText(startTime=currentTime + 1, drawDuration=1, holdDuration=1 + 1 + 0.5)
+error9.drawInText(startTime=currentTime + 2, drawDuration=1, holdDuration=1)
+error7.drawOutText(startTime=currentTime + 1 + 1 + 2 + 0.5 + 0.5, vanishDuration=0.5)
+error8.drawOutText(startTime=currentTime + 1 + 1 + 2 + 0.5,vanishDuration=0.5)
+error9.drawOutText(startTime=currentTime + 1 + 1 + 2,vanishDuration=0.5)
+currentTime += 1 + 1 + 2 + 0.5 + 0.5 + 0.5
 
-error13.drawInText(startTime=21 + 3*offset, drawDuration=1, holdDuration=4)
-error14.drawInText(startTime=22+ 3*offset, drawDuration=1, holdDuration=3)
-error15.drawInText(startTime=23+ 3*offset, drawDuration=1, holdDuration=2)
-error13.drawOutText(startTime=25+ 3*offset,vanishDuration=1)
-error14.drawOutText(startTime=25+ 3*offset,vanishDuration=1)
-error15.drawOutText(startTime=25+ 3*offset,vanishDuration=1)
+directionAndSpeedMessage5.drawInText(startTime=currentTime, drawDuration=1, holdDuration=(currentTime + 1 + 1 + 1 + 0.5)-(currentTime + 1))
+directionAndSpeedMessage6.drawInText(startTime=currentTime + 1, drawDuration=1, holdDuration=(currentTime + 1 + 1 + 1)-(currentTime + 1 + 1))
+directionAndSpeedMessage5.drawOutText(startTime=currentTime + 1 + 1 + 1 + 0.5, vanishDuration=0.5)
+directionAndSpeedMessage6.drawOutText(startTime=currentTime + 1 + 1 + 1, vanishDuration=0.5)
+currentTime += 1 + 1 + 1 + 0.5 + 0.5
 
-directionAndSpeedMessage9.drawInText(startTime=26+ 3*offset, drawDuration=1, holdDuration=3)
-
-
+twoAxisRobot.moveGantry(startTime=currentTime, duration=2, xGantry=24, yGantry=60)
+currentTime += 2
 
 
-# Axes
+#3.33.2
+error10.drawInText(startTime=currentTime, drawDuration=1, holdDuration=1 + 1 + 1 + 0.5 + 0.5)
+error11.drawInText(startTime=currentTime + 1, drawDuration=1, holdDuration=1 + 1 + 0.5)
+error12.drawInText(startTime=currentTime + 2, drawDuration=1, holdDuration=1)
+error10.drawOutText(startTime=currentTime + 1 + 1 + 2 + 0.5 + 0.5,vanishDuration=0.5)
+error11.drawOutText(startTime=currentTime + 1 + 1 + 2 + 0.5,vanishDuration=0.5)
+error12.drawOutText(startTime=currentTime + 1 + 1 + 2,vanishDuration=0.5)
+currentTime += 1 + 1 + 2 + 0.5 + 0.5 + 0.5
+
+
+directionAndSpeedMessage7.drawInText(startTime=currentTime, drawDuration=1, holdDuration=(currentTime + 1 + 1 + 1 + 0.5)-(currentTime + 1))
+directionAndSpeedMessage8.drawInText(startTime=currentTime + 1, drawDuration=1, holdDuration=(currentTime + 1 + 1 + 1)-(currentTime + 1 + 1))
+directionAndSpeedMessage7.drawOutText(startTime=currentTime + 1 + 1 + 1 + 0.5, vanishDuration=0.5)
+directionAndSpeedMessage8.drawOutText(startTime=currentTime + 1 + 1 + 1, vanishDuration=0.5)
+currentTime += 1 + 1 + 1 + 0.5 + 0.5
+
+twoAxisRobot.moveGantry(startTime=currentTime, duration=2, xGantry=20, yGantry=60)
+currentTime += 2
+
+
+# 3.33.3
+error13.drawInText(startTime=currentTime, drawDuration=1, holdDuration=1 + 1 + 1 + 0.5 + 0.5)
+error14.drawInText(startTime=currentTime + 1, drawDuration=1, holdDuration=1 + 1 + 0.5)
+error15.drawInText(startTime=currentTime + 2, drawDuration=1, holdDuration=1)
+error13.drawOutText(startTime=currentTime + 1 + 1 + 2 + 0.5 + 0.5,vanishDuration=0.5)
+error14.drawOutText(startTime=currentTime + 1 + 1 + 2 + 0.5,vanishDuration=0.5)
+error15.drawOutText(startTime=currentTime + 1 + 1 + 2,vanishDuration=0.5)
+currentTime += 1 + 1 + 2 + 0.5 + 0.5 + 0.5
+
+directionAndSpeedMessage9.drawInText(startTime=currentTime, drawDuration=1, holdDuration=3)
 
 
 
+print(currentTime)
 sceneAnimator.renderAnimation()
 
 
