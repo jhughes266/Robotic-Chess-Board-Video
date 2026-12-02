@@ -1099,34 +1099,34 @@ arrow = Arrow(sceneAnimator=sceneAnimator, x1=0.5, y1=.5, x2=0.25, y2=0.5, thick
 error1 = Message(sceneAnimator=sceneAnimator, x=0.75, y=0.4, message='Error = Goal Position - Current Position', videoWidth=videoWidth, videoHeight=videoHeight, fps=fps)
 error2 = Message(sceneAnimator=sceneAnimator, x=0.75, y=0.5, message='Error = 20 - 100', videoWidth=videoWidth, videoHeight=videoHeight, fps=fps)
 error3 = Message(sceneAnimator=sceneAnimator, x=0.75, y=0.6, message='Error = -80', videoWidth=videoWidth, videoHeight=videoHeight, fps=fps)
-directionMessage1 = Message(sceneAnimator=sceneAnimator, x=0.75, y=.5, message='Error is negative!', videoWidth=videoWidth, videoHeight=videoHeight, fps=fps)
-directionMessage2 = Message(sceneAnimator=sceneAnimator, x=0.75, y=.5, message='Spin the motor in the direction that', videoWidth=videoWidth, videoHeight=videoHeight, fps=fps)
-directionMessage3 = Message(sceneAnimator=sceneAnimator, x=0.75, y=.55, message='moves the carriage in a negative direction!', videoWidth=videoWidth, videoHeight=videoHeight, fps=fps)
-directionAndSpeedMessage1 = Message(sceneAnimator=sceneAnimator, x=0.75, y=.55, message='Carriage goes in negative', videoWidth=videoWidth, videoHeight=videoHeight, fps=fps)
-directionAndSpeedMessage2 = Message(sceneAnimator=sceneAnimator, x=0.75, y=.60, message='direction at 80% speed', videoWidth=videoWidth, videoHeight=videoHeight, fps=fps)
+directionMessage1 = Message(sceneAnimator=sceneAnimator, x=0.75, y=.4, message='Error is negative', videoWidth=videoWidth, videoHeight=videoHeight, fps=fps)
+directionMessage2 = Message(sceneAnimator=sceneAnimator, x=0.75, y=.4, message='Spin the motor in the direction that', videoWidth=videoWidth, videoHeight=videoHeight, fps=fps)
+directionMessage3 = Message(sceneAnimator=sceneAnimator, x=0.75, y=.45, message='moves the carriage in a negative direction', videoWidth=videoWidth, videoHeight=videoHeight, fps=fps)
+directionAndSpeedMessage1 = Message(sceneAnimator=sceneAnimator, x=0.75, y=.4, message='Carriage goes in negative', videoWidth=videoWidth, videoHeight=videoHeight, fps=fps)
+directionAndSpeedMessage2 = Message(sceneAnimator=sceneAnimator, x=0.75, y=.45, message='direction at 80% speed', videoWidth=videoWidth, videoHeight=videoHeight, fps=fps)
 
 error4 = Message(sceneAnimator=sceneAnimator, x=0.75, y=0.4, message='New Error = Goal Position - New Current Position', videoWidth=videoWidth, videoHeight=videoHeight, fps=fps)
 error5 = Message(sceneAnimator=sceneAnimator, x=0.75, y=0.5, message='New Error = 20 - 60', videoWidth=videoWidth, videoHeight=videoHeight, fps=fps)
 error6 = Message(sceneAnimator=sceneAnimator, x=0.75, y=0.6, message='New Error = -40', videoWidth=videoWidth, videoHeight=videoHeight, fps=fps)
-directionAndSpeedMessage3 = Message(sceneAnimator=sceneAnimator, x=0.75, y=.55, message='Carriage goes in negative', videoWidth=videoWidth, videoHeight=videoHeight, fps=fps)
-directionAndSpeedMessage4 = Message(sceneAnimator=sceneAnimator, x=0.75, y=.60, message='direction at 40% speed', videoWidth=videoWidth, videoHeight=videoHeight, fps=fps)
+directionAndSpeedMessage3 = Message(sceneAnimator=sceneAnimator, x=0.75, y=.4, message='Carriage goes in negative', videoWidth=videoWidth, videoHeight=videoHeight, fps=fps)
+directionAndSpeedMessage4 = Message(sceneAnimator=sceneAnimator, x=0.75, y=.45, message='direction at 40% speed', videoWidth=videoWidth, videoHeight=videoHeight, fps=fps)
 
 error7 = Message(sceneAnimator=sceneAnimator, x=0.75, y=0.4, message='New Error = Goal Position - New Current Position', videoWidth=videoWidth, videoHeight=videoHeight, fps=fps)
 error8 = Message(sceneAnimator=sceneAnimator, x=0.75, y=0.5, message='New Error = 20 - 37', videoWidth=videoWidth, videoHeight=videoHeight, fps=fps)
 error9 = Message(sceneAnimator=sceneAnimator, x=0.75, y=0.6, message='New Error = -17', videoWidth=videoWidth, videoHeight=videoHeight, fps=fps)
-directionAndSpeedMessage5 = Message(sceneAnimator=sceneAnimator, x=0.75, y=.55, message='Carriage goes in negative', videoWidth=videoWidth, videoHeight=videoHeight, fps=fps)
-directionAndSpeedMessage6 = Message(sceneAnimator=sceneAnimator, x=0.75, y=.60, message='direction at 17% speed', videoWidth=videoWidth, videoHeight=videoHeight, fps=fps)
+directionAndSpeedMessage5 = Message(sceneAnimator=sceneAnimator, x=0.75, y=.4, message='Carriage goes in negative', videoWidth=videoWidth, videoHeight=videoHeight, fps=fps)
+directionAndSpeedMessage6 = Message(sceneAnimator=sceneAnimator, x=0.75, y=.45, message='direction at 17% speed', videoWidth=videoWidth, videoHeight=videoHeight, fps=fps)
 
 error10 = Message(sceneAnimator=sceneAnimator, x=0.75, y=0.4, message='New Error = Goal Position - New Current Position', videoWidth=videoWidth, videoHeight=videoHeight, fps=fps)
 error11 = Message(sceneAnimator=sceneAnimator, x=0.75, y=0.5, message='New Error = 20 - 24', videoWidth=videoWidth, videoHeight=videoHeight, fps=fps)
 error12 = Message(sceneAnimator=sceneAnimator, x=0.75, y=0.6, message='New Error = -4', videoWidth=videoWidth, videoHeight=videoHeight, fps=fps)
-directionAndSpeedMessage7 = Message(sceneAnimator=sceneAnimator, x=0.75, y=.55, message='Carriage goes in negative', videoWidth=videoWidth, videoHeight=videoHeight, fps=fps)
-directionAndSpeedMessage8 = Message(sceneAnimator=sceneAnimator, x=0.75, y=.60, message='direction at 4% speed', videoWidth=videoWidth, videoHeight=videoHeight, fps=fps)
+directionAndSpeedMessage7 = Message(sceneAnimator=sceneAnimator, x=0.75, y=.4, message='Carriage goes in negative', videoWidth=videoWidth, videoHeight=videoHeight, fps=fps)
+directionAndSpeedMessage8 = Message(sceneAnimator=sceneAnimator, x=0.75, y=.45, message='direction at 4% speed', videoWidth=videoWidth, videoHeight=videoHeight, fps=fps)
 
 error13 = Message(sceneAnimator=sceneAnimator, x=0.75, y=0.4, message='New Error = Goal Position - New Current Position', videoWidth=videoWidth, videoHeight=videoHeight, fps=fps)
 error14 = Message(sceneAnimator=sceneAnimator, x=0.75, y=0.5, message='New Error = 20 - 20', videoWidth=videoWidth, videoHeight=videoHeight, fps=fps)
 error15 = Message(sceneAnimator=sceneAnimator, x=0.75, y=0.6, message='New Error = 0', videoWidth=videoWidth, videoHeight=videoHeight, fps=fps)
-directionAndSpeedMessage9 = Message(sceneAnimator=sceneAnimator, x=0.75, y=.55, message='Error is 0 carriage has arrived!', videoWidth=videoWidth, videoHeight=videoHeight, fps=fps)
+directionAndSpeedMessage9 = Message(sceneAnimator=sceneAnimator, x=0.75, y=.4, message='Error is 0 carriage has arrived', videoWidth=videoWidth, videoHeight=videoHeight, fps=fps)
 
 
 
@@ -1151,7 +1151,7 @@ directionMessage1.drawOutText(startTime=currentTime + 6.19 - 1, vanishDuration=1
 
 directionMessage2.drawInText(startTime=currentTime + 12.50, drawDuration=2, holdDuration=(currentTime + 20.30 - 0.5) - (currentTime + 12.50 + 2))
 directionMessage3.drawInText(startTime=currentTime + 12.50 + 2, drawDuration=2, holdDuration=(currentTime + 20.30 - 1) - (currentTime + 12.50 + 2))
-arrow.drawInArrow(startTime=currentTime + 12.50 + 2, drawDuration=1, holdDuration=2)
+arrow.drawInArrow(startTime=currentTime + 12.50 + 2, drawDuration=1, holdDuration=5)
 directionMessage2.drawOutText(startTime= currentTime + 20.30 - 0.5, vanishDuration=0.5)
 directionMessage3.drawOutText(startTime= currentTime + 20.30 - 1, vanishDuration=0.5)
 
