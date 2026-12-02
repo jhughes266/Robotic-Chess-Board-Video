@@ -849,7 +849,7 @@ class Message:
         self.__videoHeight = videoHeight
         self.__fps = fps
         self.__text = Text(text=message, org=[x, y], fontFace=cv2.FONT_HERSHEY_TRIPLEX, fontScale=3,
-                      colour=(0, 0, 255), drawProportion=0, progressiveDrawMode='letterByLetter', insertCursorThickness=5,
+                      colour=(255, 255, 255), drawProportion=0, progressiveDrawMode='letterByLetter', insertCursorThickness=5,
                       frameWidth=self.__videoWidth, frameHeight=self.__videoHeight)
 
     def drawInText(self, startTime, drawDuration, holdDuration):
@@ -1093,28 +1093,28 @@ def graduallCarriageSlowDown(twoAxisRobot, startTime, duration, startX, endX, st
 videoWidth = 3840
 videoHeight = 2160
 fps = 30
-videoDuration = 20
-sceneAnimator = SceneAnimation(videoWidth=videoWidth, videoHeight=videoHeight, fps=fps, videoDuration=videoDuration, outputFile='2h-PID_explanation_v.mp4')
+videoDuration = 30
+sceneAnimator = SceneAnimation(videoWidth=videoWidth, videoHeight=videoHeight, fps=fps, videoDuration=videoDuration, outputFile='3.36.1.mp4')
 print(int(0.5))
 
 twoAxisRobot = TwoAxisRobotAndGripper(sceneAnimator, videoWidth, videoHeight, videoDuration, fps, moveablePieceName='white_rook')
 axes = NumberedAxes(sceneAnimator=sceneAnimator, topLeftX=0.07, topLeftY=0.1, videoWidth=videoWidth, videoHeight=videoHeight, fps=fps)
-arrow = Arrow(sceneAnimator=sceneAnimator, x1=0.5, y1=.5, x2=0.25, y2=0.5, thickness=10, colour=(255,255,255), videoWidth=videoWidth, videoHeight=videoHeight, fps=fps)
-positionMessage = Message(sceneAnimator=sceneAnimator, x=0.75, y=0.5, message='Moving to this square', videoWidth=videoWidth, videoHeight=videoHeight, fps=fps)
+arrow = Arrow(sceneAnimator=sceneAnimator, x1=0.5, y1=.18, x2=0.27, y2=0.18, thickness=10, colour=(255,255,255), videoWidth=videoWidth, videoHeight=videoHeight, fps=fps)
+positionMessage = Message(sceneAnimator=sceneAnimator, x=0.63, y=0.18, message='Moving to this square', videoWidth=videoWidth, videoHeight=videoHeight, fps=fps)
 
 
 # Draw in the gantry
 twoAxisRobot.drawInAnimation(startTime=0, drawInDuration=1)
-axes.drawInAxes(startTime=0, drawDuration=1, holdDuration=videoDuration)
-twoAxisRobot.moveGantry(startTime=1, duration=1, xGantry=100, yGantry=90)
+axes.drawInAxes(startTime=0, drawDuration=0.5, holdDuration=videoDuration)
+twoAxisRobot.moveGantry(startTime=0.5, duration=1, xGantry=100, yGantry=90)
 
-positionMessage.drawInText(startTime=4, drawDuration=1, holdDuration=3)
-positionMessage.drawOutText(startTime=8, vanishDuration=1)
-graduallCarriageSlowDown(twoAxisRobot=twoAxisRobot, startTime=7, duration=2, startX=100, endX=47, startY=90, endY=abs(104-120), deltaT=0.05)
+positionMessage.drawInText(startTime=12.5, drawDuration=1, holdDuration=3)
+positionMessage.drawOutText(startTime=16.5, vanishDuration=1)
+graduallCarriageSlowDown(twoAxisRobot=twoAxisRobot, startTime=12.5, duration=2, startX=100, endX=47, startY=90, endY=abs(104-120), deltaT=0.05)
 
 # Fade in chess board
-twoAxisRobot.drawInChessBoard(startTime=2, boardDrawDuration=2, boardHoldDuration=2, boardSeeThroughDuration=1, boardSeeThroughHoldDuration=20)
-arrow.drawInArrow(startTime=4, drawDuration=1, holdDuration=3)
+twoAxisRobot.drawInChessBoard(startTime=4, boardDrawDuration=2, boardHoldDuration=2, boardSeeThroughDuration=1, boardSeeThroughHoldDuration=20)
+arrow.drawInArrow(startTime=12.5, drawDuration=1, holdDuration=3)
 
 
 
