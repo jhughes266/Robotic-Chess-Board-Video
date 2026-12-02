@@ -849,7 +849,7 @@ class Message:
         self.__videoHeight = videoHeight
         self.__fps = fps
         self.__text = Text(text=message, org=[x, y], fontFace=cv2.FONT_HERSHEY_TRIPLEX, fontScale=3,
-                      colour=(0, 0, 255), drawProportion=0, progressiveDrawMode='letterByLetter', insertCursorThickness=5,
+                      colour=(255, 255, 255), drawProportion=0, progressiveDrawMode='letterByLetter', insertCursorThickness=5,
                       frameWidth=self.__videoWidth, frameHeight=self.__videoHeight)
 
     def drawInText(self, startTime, drawDuration, holdDuration):
@@ -1058,8 +1058,8 @@ def graduallCarriageSlowDown(twoAxisRobot, startTime, duration, startX, endX, st
 videoWidth = 3840
 videoHeight = 2160
 fps = 30
-videoDuration = 8
-sceneAnimator = SceneAnimation(videoWidth=videoWidth, videoHeight=videoHeight, fps=fps, videoDuration=videoDuration, outputFile='2g-PID_explanation_iv.mp4')
+videoDuration = 10
+sceneAnimator = SceneAnimation(videoWidth=videoWidth, videoHeight=videoHeight, fps=fps, videoDuration=videoDuration, outputFile='3.35.mp4')
 print(int(0.5))
 
 twoAxisRobot = TwoAxisRobotAndGripper(sceneAnimator, videoWidth, videoHeight, videoDuration, fps, moveablePieceName='white_rook')
@@ -1070,10 +1070,9 @@ positionMessage = Message(sceneAnimator=sceneAnimator, x=0.75, y=0.5, message='M
 
 # Draw in the gantry
 twoAxisRobot.drawInAnimation(startTime=0, drawInDuration=1)
-axes.drawInAxes(startTime=0, drawDuration=1, holdDuration=videoDuration)
-twoAxisRobot.moveGantry(startTime=1, duration=1, xGantry=20, yGantry=60)
-positionMessage.drawInText(startTime=2, drawDuration=1, holdDuration=3)
-positionMessage.drawOutText(startTime=5, vanishDuration=1)
+axes.drawInAxes(startTime=0, drawDuration=0.5, holdDuration=videoDuration)
+twoAxisRobot.moveGantry(startTime=0.75, duration=1, xGantry=20, yGantry=60)
+positionMessage.drawInText(startTime=2, drawDuration=1, holdDuration=videoDuration)
 graduallCarriageSlowDown(twoAxisRobot=twoAxisRobot, startTime=2, duration=2, startX=20, endX=100, startY=60, endY=90, deltaT=0.05)
 # Messages
 
