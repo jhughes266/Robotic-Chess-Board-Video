@@ -935,12 +935,12 @@ sideOnGripper.movePiece(startTime=25,xDelta=0.1 , moveDuration=2, holdDuration=v
 
 sideOnGripper.moveGripper(startTime=23.5,xDelta=0.05 , moveDuration=1, holdDuration=videoDuration)
 
-sideOnGripper.toggle(startTime=24.5, verticalDuration=0.5, clawCloseDuration=0.5, holdDuration=videoDuration)
+sideOnGripper.toggle(startTime=24.5, verticalDuration=0.25, clawCloseDuration=0.25, holdDuration=videoDuration)
 
 sideOnGripper.moveGripper(startTime=25,xDelta=0.1 , moveDuration=2, holdDuration=videoDuration)
 
 
-sideOnGripper.toggle(startTime=27, verticalDuration=0.5, clawCloseDuration=0.5, holdDuration=videoDuration)
+sideOnGripper.toggle(startTime=27, verticalDuration=0.25, clawCloseDuration=0.25, holdDuration=videoDuration)
 
 sideOnGripper.moveGripper(startTime=27.5,xDelta=0.075 , moveDuration=1.5, holdDuration=videoDuration)
 
@@ -980,8 +980,8 @@ twoAxisRobot.moveGantry(startTime=27.5, duration=1.5, xSquare=9, ySquare=9)
 # Gripper Toggle
 twoAxisRobot.toggleGripper(startTime=9, duration=1)
 twoAxisRobot.toggleGripper(startTime=10.84, duration=1)
-twoAxisRobot.toggleGripper(startTime=24.5, duration=0.5)
-twoAxisRobot.toggleGripper(startTime=27, duration=0.5)
+twoAxisRobot.toggleGripper(startTime=24.75, duration=0.25)
+twoAxisRobot.toggleGripper(startTime=27, duration=0.25)
 # Drawing in the moveable piece
 twoAxisRobot.drawInMoveablePiece(startTime=22.5, duration=.1)
 # Moving the moveable piece
