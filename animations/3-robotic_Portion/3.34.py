@@ -1090,14 +1090,14 @@ videoWidth = 3840
 videoHeight = 2160
 fps = 30
 videoDuration = 20
-sceneAnimator = SceneAnimation(videoWidth=videoWidth, videoHeight=videoHeight, fps=fps, videoDuration=videoDuration, outputFile='2f-PID_explanation_iii.mp4')
+sceneAnimator = SceneAnimation(videoWidth=videoWidth, videoHeight=videoHeight, fps=fps, videoDuration=videoDuration, outputFile='3.34.mp4')
 
 twoAxisRobot = TwoAxisRobotAndGripper(sceneAnimator, videoWidth, videoHeight, videoDuration, fps, moveablePieceName='white_rook')
 axes = NumberedAxes(sceneAnimator=sceneAnimator, topLeftX=0.07, topLeftY=0.1, videoWidth=videoWidth, videoHeight=videoHeight, fps=fps)
 
 
 
-finalMessage = Message(sceneAnimator=sceneAnimator, x=0.75, y=.55, message='Carriage is at goal!', videoWidth=videoWidth, videoHeight=videoHeight, fps=fps)
+finalMessage = Message(sceneAnimator=sceneAnimator, x=0.75, y=.4, message='Carriage is at goal', videoWidth=videoWidth, videoHeight=videoHeight, fps=fps)
 
 
 
@@ -1107,17 +1107,19 @@ finalMessage = Message(sceneAnimator=sceneAnimator, x=0.75, y=.55, message='Carr
 twoAxisRobot.drawInAnimation(startTime=0, drawInDuration=1)
 axes.drawInAxes(startTime=0, drawDuration=1, holdDuration=videoDuration)
 
-twoAxisRobot.moveGantry(startTime=1, duration=1, xGantry=100, yGantry=60)
+twoAxisRobot.moveGantry(startTime=1, duration=1, xGantry=20, yGantry=60)
 
-twoAxisRobot.moveGantry(startTime=2, duration=2, xGantry=60, yGantry=60)
+twoAxisRobot.moveGantry(startTime=3, duration=1, xGantry=100, yGantry=60)
 
-twoAxisRobot.moveGantry(startTime=4, duration=2, xGantry=37, yGantry=60)
+twoAxisRobot.moveGantry(startTime=6.70, duration=2, xGantry=60, yGantry=60)
 
-twoAxisRobot.moveGantry(startTime=6, duration=2, xGantry=24, yGantry=60)
+twoAxisRobot.moveGantry(startTime=8.70, duration=2, xGantry=37, yGantry=60)
 
-twoAxisRobot.moveGantry(startTime=8, duration=2, xGantry=20, yGantry=60)
+twoAxisRobot.moveGantry(startTime=10.70, duration=2, xGantry=24, yGantry=60)
 
-finalMessage.drawInText(startTime=10, drawDuration=1, holdDuration=3)
+twoAxisRobot.moveGantry(startTime=12.70, duration=2, xGantry=20, yGantry=60)
+
+finalMessage.drawInText(startTime=14.7, drawDuration=1, holdDuration=3)
 
 
 
