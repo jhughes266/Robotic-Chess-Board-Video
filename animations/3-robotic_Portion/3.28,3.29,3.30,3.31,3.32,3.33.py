@@ -1089,7 +1089,7 @@ def graduallCarriageSlowDown(twoAxisRobot, startTime, duration, startX, endX, st
 videoWidth = 3840
 videoHeight = 2160
 fps = 30
-videoDuration = 105
+videoDuration = 115
 sceneAnimator = SceneAnimation(videoWidth=videoWidth, videoHeight=videoHeight, fps=fps, videoDuration=videoDuration, outputFile='3.28,3.29,3.30,3.31,3.32,3.33.mp4')
 
 twoAxisRobot = TwoAxisRobotAndGripper(sceneAnimator, videoWidth, videoHeight, videoDuration, fps, moveablePieceName='white_rook')
@@ -1168,7 +1168,7 @@ twoAxisRobot.moveGantry(startTime=currentTime + 9.00, duration=2, xGantry=60, yG
 currentTime += 13.00
 print(currentTime)
 # 3.31
-currentTime += 4.50 #### UPDATE THIS NEED MORE TIME FOR THE EXPLANATION AFTER RE-RECORD
+currentTime += 17 #### UPDATE THIS NEED MORE TIME FOR THE EXPLANATION AFTER RE-RECORD
 print(currentTime)
 # 3.32
 error4.drawInText(startTime=currentTime + 3.32, drawDuration=1, holdDuration= (currentTime + 3.32 + 2 + 1 + 2 + 0.5 + 0.5) - (currentTime + 3.32 + 1))
