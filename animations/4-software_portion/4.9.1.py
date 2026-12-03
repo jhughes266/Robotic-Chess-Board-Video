@@ -112,8 +112,6 @@ class CameraModel:
                 hSub = math.sqrt((self.__apertureX - pixelCenterX)**2 + (self.__apertureY - pixelCenterY)**2)
 
                 h = self.__lineThroughApertureLengthArray[i][j]
-                if h == 0:
-                    continue
                 o = h * (oSub/hSub)
                 a = h * (aSub/hSub)
 
@@ -122,8 +120,6 @@ class CameraModel:
 
                 pt1 = [endLineX, endLineY]
                 pt2 = [pixelCenterX, pixelCenterY]
-                #print(pt1)
-                #print(pt2)
                 if self.__reverseLineThroughAperture:
                     pt1 = [pixelCenterX, pixelCenterY]
                     pt2 = [endLineX, endLineY]
@@ -373,36 +369,15 @@ class Stylus:
         self.__sceneAnimator.addPrimitiveAnimation(drawAnimation)
         self.__sceneAnimator.addPrimitiveAnimation(holdAnimation)
 
-    def moveStylus(self, startTime,  duration, xDelta, yDelta):
-
-
-        moveAnimation = PrimitiveAnimation(startLocation=[0.0, 0.0], endLocation=[xDelta, yDelta],
-                                        startDrawProportion=1, endDrawProportion=1,
-                                        startTime=startTime,
-                                        endTime=startTime + duration,
-                                        fps=fps, frameWidth=videoWidth, frameHeight=videoHeight)
-
-        for primitive in self.__stylusHandleAndGreenTipPrimitiveList:
-            moveAnimation.addPrimitive(primitive)
-
-        for primitive in self.__stylusHandleLeftTipPrimitiveList:
-            moveAnimation.addPrimitive(primitive)
-
-        for primitive in self.__stylusHandleRightTipPrimitiveList:
-            moveAnimation.addPrimitive(primitive)
-
-
-        self.__sceneAnimator.addPrimitiveAnimation(moveAnimation)
-
 
 videoWidth = 3840
 videoHeight = 2160
 fps = 30
-videoDuration = 15
-sceneAnimator = SceneAnimation(videoWidth=videoWidth, videoHeight=videoHeight, fps=fps, videoDuration=videoDuration, outputFile='3c-basic_camera_model.mp4')
+videoDuration = 7
+sceneAnimator = SceneAnimation(videoWidth=videoWidth, videoHeight=videoHeight, fps=fps, videoDuration=videoDuration, outputFile='4.9.1.mp4')
 cameraImage = [[[0,0,0], [0,0,0], [0,0,0], [0,0,0], [0,0,0], [0,0,0], [0,0,0], [0,0,0], [0,0,0], [0,0,0], [0,0,0], [0,0,0], [0,0,0], [0,0,0]],
                [[0,0,0], [0,0,0], [0,0,0], [0,0,0], [0,0,0], [0,255,0], [0,255,0], [0,255,0], [0,0,0], [0,0,0], [0,0,0], [0,0,0], [0,0,0], [0,0,0]],
-               [[0,0,0], [0,0,0], [0,0,0], [0,0,0], [0,0,0], [0,255,0], [0,0,255], [0,255,0], [0,0,0], [0,0,0], [0,0,0], [0,0,0], [0,0,0], [0,0,0]],
+               [[0,0,0], [0,0,0], [0,0,0], [0,0,0], [0,0,0], [0,255,0], [0,255,0], [0,255,0], [0,0,0], [0,0,0], [0,0,0], [0,0,0], [0,0,0], [0,0,0]],
                [[0,0,0], [0,0,0], [0,0,0], [0,0,0], [0,0,0], [0,255,0], [0,255,0], [0,255,0], [0,0,0], [0,0,0], [0,0,0], [0,0,0], [0,0,0], [0,0,0]],
                [[0,0,0], [0,0,0], [0,0,0], [0,0,0], [0,0,0], [255,255,255], [255,255,255], [255,255,255], [0,0,0], [0,0,0], [0,0,0], [0,0,0], [0,0,0], [0,0,0]],
                [[0,0,0], [0,0,0], [0,0,0], [0,0,0], [0,0,0], [255,255,255], [255,255,255], [255,255,255], [0,0,0], [0,0,0], [0,0,0], [0,0,0], [0,0,0], [0,0,0]],
@@ -410,12 +385,12 @@ cameraImage = [[[0,0,0], [0,0,0], [0,0,0], [0,0,0], [0,0,0], [0,0,0], [0,0,0], [
                 ]
 lineThroughApertureLengthArray = [
     [0,0,0,0,0,0,0,0,0,0,0,0,0,0],
-    [0,0,0,0,0,0,0,0,0,0,0,0,0,0],
-    [0,0,0,0,0,0,0.45,0,0,0,0,0,0,0],
-    [0,0,0,0,0,0,0,0,0,0,0,0,0,0],
-    [0,0,0,0,0,0,0,0,0,0,0,0,0,0],
-    [0,0,0,0,0,0,0,0,0,0,0,0,0,0],
-    [0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+    [0,0,0,0,0,0.375,0.375,0.375,0,0,0,0,0,0],
+    [0,0,0,0,0,0.375,0.375,0.375,0,0,0,0,0,0],
+    [0,0,0,0,0,0.39,0.39,0.39,0,0,0,0,0,0],
+    [0,0,0,0,0,0.42,0.42,0.42,0,0,0,0,0,0],
+    [0,0,0,0,0,0.45,0.45,0.45,0,0,0,0,0,0],
+    [0,0,0,0,0,0.48,0.48,0.48,0,0,0,0,0,0]
 ]
 cameraModel = CameraModel(sceneAnimator=sceneAnimator, xTopLeft=.3, yTopLeft=0.526, xAcross=0.075, yDown=0.1, numberOfPanelRows=7, numberOfPanelColumns=14, panelFrameHeight=0.2, apertureAngleFromHorizontal=-10, apertureDistanceFromPlane=700, videoWidth=videoWidth, videoHeight=videoHeight, videoDuration=videoDuration, cameraImage=cameraImage, lineThroguhApertureLengthArray=lineThroughApertureLengthArray, backgroundColour=(0, 0, 0), reverseLineThroughAperture=True)
 
@@ -424,15 +399,12 @@ stylus = Stylus(sceneAnimator=sceneAnimator, xBottomLeft=0.7, yBottomLeft=0.65, 
 stylus.drawInStylusTipAndHandle(startTime=0, drawDuration=.1, holdDuration=videoDuration)
 stylus.drawInStylusLeftTip(startTime=0, drawDuration=.1, holdDuration=videoDuration)
 
-proportionOfLine = 0.25
-stylus.moveStylus(startTime=6, duration=2, xDelta=proportionOfLine * (0.33482142857142855-0.7055603800368151), yDelta=proportionOfLine * (0.6474285714285714-0.5910581016208272))
-stylus.moveStylus(startTime=8, duration=2, xDelta=-proportionOfLine * (0.33482142857142855-0.7055603800368151), yDelta=-proportionOfLine * (0.6474285714285714-0.5910581016208272))
-
-cameraModel.drawInLinesThroughAperture(startTime=1, drawDuration=4, holdDuration=videoDuration)
+cameraModel.drawInLinesThroughAperture(startTime=0, drawDuration=.1, holdDuration=videoDuration)
+cameraModel.vanishLinesThroughAperture(startTime=1.5, vanishDuration=3.5)
 cameraModel.drawInPixels(startTime=0, drawDuration=.1, holdDuration=videoDuration)
 cameraModel.drawInAperture(startTime=0, drawDuration=.1, holdDuration=videoDuration)
 cameraModel.drawInSensorPanel(startTime=0, drawDuration=.1, holdDuration=videoDuration)
-
+#cameraModel.moveCamera(startTime=10, duration=2, xDelta=0.0, yDelta=0.1)
 
 
 
