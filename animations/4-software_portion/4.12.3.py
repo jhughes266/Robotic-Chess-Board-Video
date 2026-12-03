@@ -399,7 +399,7 @@ videoWidth = 3840
 videoHeight = 2160
 fps = 30
 videoDuration = 15
-sceneAnimator = SceneAnimation(videoWidth=videoWidth, videoHeight=videoHeight, fps=fps, videoDuration=videoDuration, outputFile='3e-basic_camera_model.mp4')
+sceneAnimator = SceneAnimation(videoWidth=videoWidth, videoHeight=videoHeight, fps=fps, videoDuration=videoDuration, outputFile='4.12.3.mp4')
 camera1Image = [[[0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0]],
                 [[0,0,0], [0,0,0], [0,0,0], [0,0,0], [0,0,0], [0,255,0], [0,255,0], [0,255,0], [0,0,0], [0,0,0], [0,0,0], [0,0,0], [0,0,0], [0,0,0]],
                 [[0,0,0], [0,0,0], [0,0,0], [0,0,0], [0,0,0], [0,255,0], [0,0,255], [0,255,0], [0,0,0], [0,0,0], [0,0,0], [0,0,0], [0,0,0], [0,0,0]],
@@ -424,7 +424,7 @@ camera2Image = [[[0,0,0], [0,0,0], [0,0,0], [0,0,0], [0,0,0], [0,0,0], [0,0,0], 
                [[0,0,0], [0,0,0], [0,0,0], [0,0,0], [0,0,0], [0,0,0], [0,0,0], [0,0,0], [0,0,0], [0,0,0], [0,0,0], [0,0,0], [0,0,0], [0,0,0]],
                [[0,0,0], [0,0,0], [0,0,0], [0,0,0], [0,0,0], [0,0,0], [0,0,0], [0,0,0], [0,0,0], [0,0,0], [0,0,0], [0,0,0], [0,0,0], [0,0,0]],
                [[0,255,0], [0,255,0], [0,255,0], [0,0,0], [0,0,0], [0,0,0], [0,0,0], [0,0,0], [0,0,0], [0,0,0], [0,0,0], [0,0,0], [0,0,0], [0,0,0]],
-               [[0,255,0], [0,255,0], [0,255,0],[0,0,0], [0,0,0], [0,0,0], [0,0,0], [0,0,0], [0,0,0], [0,0,0], [0,0,0], [0,0,0], [0,0,0], [0,0,0]],
+               [[0,255,0], [0,0,255], [0,255,0],[0,0,0], [0,0,0], [0,0,0], [0,0,0], [0,0,0], [0,0,0], [0,0,0], [0,0,0], [0,0,0], [0,0,0], [0,0,0]],
                [[255,255,255], [255,255,255], [255,255,255],[0,0,0], [0,0,0], [0,0,0], [0,0,0], [0,0,0],[0,0,0], [0,0,0], [0,0,0], [0,0,0], [0,0,0], [0,0,0]],
                 ]
 lineThroughAperture2LengthArray = [
@@ -432,9 +432,9 @@ lineThroughAperture2LengthArray = [
     [0,0,0,0,0,0,0,0,0,0,0,0,0,0],
     [0,0,0,0,0,0,0,0,0,0,0,0,0,0],
     [0,0,0,0,0,0,0,0,0,0,0,0,0,0],
-    [0.6,0.58,0.58,0,0,0,0,0,0,0,0,0,0,0],
-    [0.58,0.56,0.56,0,0,0,0,0,0,0,0,0,0,0],
-    [0.55,0.56,0.56,0,0,0,0,0,0,0,0,0,0,0]
+    [0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+    [0,0.65,0,0,0,0,0,0,0,0,0,0,0,0],
+    [0,0,0,0,0,0,0,0,0,0,0,0,0,0]
 ]
 positionMultiplier = 2.025
 xAcross = 0.075
@@ -447,8 +447,8 @@ stylus.drawInStylusTipAndHandle(startTime=0, drawDuration=.1, holdDuration=video
 stylus.drawInStylusLeftTip(startTime=0, drawDuration=.1, holdDuration=videoDuration)
 
 
-cameraModel2.drawInLinesThroughAperture(startTime=0, drawDuration=.1, holdDuration=videoDuration)
-cameraModel2.vanishLinesThroughAperture(startTime=1, vanishDuration=4)
+cameraModel2.drawInLinesThroughAperture(startTime=11.29, drawDuration=2.48, holdDuration=videoDuration)
+#cameraModel2.vanishLinesThroughAperture(startTime=8, vanishDuration=4)
 cameraModel2.drawInPixels(startTime=0, drawDuration=.1, holdDuration=videoDuration)
 cameraModel2.drawInAperture(startTime=0, drawDuration=.1, holdDuration=videoDuration)
 cameraModel2.drawInSensorPanel(startTime=0, drawDuration=.1, holdDuration=videoDuration)
@@ -458,6 +458,8 @@ cameraModel1.drawInLinesThroughAperture(startTime=0, drawDuration=.1, holdDurati
 cameraModel1.drawInPixels(startTime=0, drawDuration=.1, holdDuration=videoDuration)
 cameraModel1.drawInAperture(startTime=0, drawDuration=.1, holdDuration=videoDuration)
 cameraModel1.drawInSensorPanel(startTime=0, drawDuration=.1, holdDuration=videoDuration)
+
+
 
 
 
