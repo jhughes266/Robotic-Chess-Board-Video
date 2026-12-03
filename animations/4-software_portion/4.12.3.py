@@ -398,7 +398,7 @@ class Stylus:
 videoWidth = 3840
 videoHeight = 2160
 fps = 30
-videoDuration = 15
+videoDuration = 30
 sceneAnimator = SceneAnimation(videoWidth=videoWidth, videoHeight=videoHeight, fps=fps, videoDuration=videoDuration, outputFile='4.12.3.mp4')
 camera1Image = [[[0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0]],
                 [[0,0,0], [0,0,0], [0,0,0], [0,0,0], [0,0,0], [0,255,0], [0,255,0], [0,255,0], [0,0,0], [0,0,0], [0,0,0], [0,0,0], [0,0,0], [0,0,0]],
@@ -447,7 +447,7 @@ stylus.drawInStylusTipAndHandle(startTime=0, drawDuration=.1, holdDuration=video
 stylus.drawInStylusLeftTip(startTime=0, drawDuration=.1, holdDuration=videoDuration)
 
 
-cameraModel2.drawInLinesThroughAperture(startTime=11.29, drawDuration=2.48, holdDuration=videoDuration)
+cameraModel2.drawInLinesThroughAperture(startTime=16.11, drawDuration=3, holdDuration=videoDuration)
 #cameraModel2.vanishLinesThroughAperture(startTime=8, vanishDuration=4)
 cameraModel2.drawInPixels(startTime=0, drawDuration=.1, holdDuration=videoDuration)
 cameraModel2.drawInAperture(startTime=0, drawDuration=.1, holdDuration=videoDuration)

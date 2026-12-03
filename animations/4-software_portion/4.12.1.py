@@ -448,8 +448,8 @@ stylus.drawInStylusTipAndHandle(startTime=0, drawDuration=.1, holdDuration=video
 stylus.drawInStylusLeftTip(startTime=0, drawDuration=.1, holdDuration=videoDuration)
 ######
 
-cameraModel2.drawInLinesThroughAperture(startTime=2, drawDuration=4, holdDuration=videoDuration)
-cameraModel2.drawInPixels(startTime=6, drawDuration=.1, holdDuration=videoDuration)
+cameraModel2.drawInLinesThroughAperture(startTime=2, drawDuration=5, holdDuration=videoDuration)
+cameraModel2.drawInPixels(startTime=7, drawDuration=.1, holdDuration=videoDuration)
 cameraModel2.drawInAperture(startTime=0.75, drawDuration=1, holdDuration=videoDuration)
 cameraModel2.drawInSensorPanel(startTime=0.75, drawDuration=1, holdDuration=videoDuration)
 

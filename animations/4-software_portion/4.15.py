@@ -89,7 +89,7 @@ videoHeight = int(2160)
 fps = 30
 videoDuration = 15
 sceneAnimator = SceneAnimation(videoWidth=videoWidth, videoHeight=videoHeight, fps=fps, videoDuration=videoDuration,
-                               outputFile='15.mp4')
+                               outputFile='4.15.mp4')
 
 clickedMessage = Message(sceneAnimator, 0.7, 0.4, 'Button Pressed!', (255, 255, 255), videoWidth, videoHeight, fps, scale=5)
 unclickedMessage = Message(sceneAnimator, 0.7, 0.4, 'Button Un-pressed!', (255, 255, 255), videoWidth, videoHeight, fps, scale=5)

@@ -432,10 +432,10 @@ proportionOfLine = 0.25
 
 animation411StartTime = 12
 
-stylus.moveStylus(startTime=animation411StartTime + 13, duration=2, xDelta=proportionOfLine * (0.33482142857142855-0.7055603800368151), yDelta=proportionOfLine * (0.6474285714285714-0.5910581016208272))
-stylus.moveStylus(startTime=animation411StartTime + 15, duration=2, xDelta=-proportionOfLine * (0.33482142857142855-0.7055603800368151), yDelta=-proportionOfLine * (0.6474285714285714-0.5910581016208272))
+stylus.moveStylus(startTime=animation411StartTime + 13.09, duration=2, xDelta=proportionOfLine * (0.33482142857142855-0.7055603800368151), yDelta=proportionOfLine * (0.6474285714285714-0.5910581016208272))
+stylus.moveStylus(startTime=animation411StartTime + 15.09, duration=2, xDelta=-proportionOfLine * (0.33482142857142855-0.7055603800368151), yDelta=-proportionOfLine * (0.6474285714285714-0.5910581016208272))
 
-cameraModel.drawInLinesThroughAperture(startTime=animation411StartTime + 7.82, drawDuration=4.18, holdDuration=videoDuration)
+cameraModel.drawInLinesThroughAperture(startTime=animation411StartTime + 7.10, drawDuration=4.18, holdDuration=videoDuration)
 
 
 cameraModel.drawInPixels(startTime=0, drawDuration=.1, holdDuration=videoDuration)
