@@ -90,7 +90,7 @@ class RealWorldButtons:
                                                          colour=(255, 255, 255), thickness=5, drawProportion=0,
                                                          frameWidth=videoWidth, frameHeight=videoHeight))
 
-        self.__resetPrimitives.append(
+        self.__mappingArrowPrimitives.append(
             Text(text='Mapping', org=[startX + arrowLength / 2, startY - squareHeight],
                  fontFace=cv2.FONT_HERSHEY_TRIPLEX,
                  fontScale=1.5,
@@ -243,9 +243,9 @@ class RealWorldButtons:
 videoWidth = int(3840)
 videoHeight = int(2160)
 fps = 30
-videoDuration = 5
+videoDuration = 20
 sceneAnimator = SceneAnimation(videoWidth=videoWidth, videoHeight=videoHeight, fps=fps, videoDuration=videoDuration,
-                               outputFile='14.mp4')
+                               outputFile='4.14.mp4')
 
 realWorldButtons = RealWorldButtons(sceneAnimator=sceneAnimator,
                                     boardImageWidth=0.4,
@@ -253,12 +253,12 @@ realWorldButtons = RealWorldButtons(sceneAnimator=sceneAnimator,
                                     videoWidth=videoWidth, videoHeight=videoHeight,
                                     fps=fps)
 
-realWorldButtons.drawInBoardImage(startTime=0, drawDuration=1, holdDuration=videoDuration)
-realWorldButtons.drawInSquares(startTime=1, drawDuration=3, videoDuration=videoDuration)
-realWorldButtons.drawInConfirmation(startTime=1, drawDuration=3, holdDuration=videoDuration)
-realWorldButtons.drawInReset(startTime=1, drawDuration=3, holdDuration=videoDuration)
-realWorldButtons.drawInScreenImage(startTime=1, drawDuration=3, holdDuration=videoDuration)
-realWorldButtons.drawInMappingArrow(startTime=1, drawDuration=3, holdDuration=videoDuration)
+realWorldButtons.drawInBoardImage(startTime=1, drawDuration=1, holdDuration=videoDuration)
+realWorldButtons.drawInSquares(startTime=6.60, drawDuration=2.4, videoDuration=videoDuration)
+realWorldButtons.drawInConfirmation(startTime=9, drawDuration=2.3, holdDuration=videoDuration)
+realWorldButtons.drawInReset(startTime=11.30, drawDuration=1.6, holdDuration=videoDuration)
+realWorldButtons.drawInScreenImage(startTime=12.91, drawDuration=3, holdDuration=videoDuration)
+realWorldButtons.drawInMappingArrow(startTime=16, drawDuration=2, holdDuration=videoDuration)
 
 
 

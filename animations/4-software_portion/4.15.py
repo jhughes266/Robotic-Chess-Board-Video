@@ -87,7 +87,7 @@ class ClickHeightLine:
 videoWidth = int(3840)
 videoHeight = int(2160)
 fps = 30
-videoDuration = 15
+videoDuration = 25
 sceneAnimator = SceneAnimation(videoWidth=videoWidth, videoHeight=videoHeight, fps=fps, videoDuration=videoDuration,
                                outputFile='4.15.mp4')
 
@@ -95,11 +95,11 @@ clickedMessage = Message(sceneAnimator, 0.7, 0.4, 'Button Pressed!', (255, 255, 
 unclickedMessage = Message(sceneAnimator, 0.7, 0.4, 'Button Un-pressed!', (255, 255, 255), videoWidth, videoHeight, fps, scale=5)
 
 
-clickedMessage.drawInText(startTime=0, drawDuration=2, holdDuration=1)
-clickedMessage.drawOutText(startTime=3, vanishDuration=2)
+clickedMessage.drawInText(startTime=9.60, drawDuration=2, holdDuration=1)
+clickedMessage.drawOutText(startTime=12.60, vanishDuration=1)
 
-unclickedMessage.drawInText(startTime=6, drawDuration=2, holdDuration=1)
-unclickedMessage.drawOutText(startTime=9, vanishDuration=2)
+unclickedMessage.drawInText(startTime=15.37, drawDuration=2, holdDuration=1)
+unclickedMessage.drawOutText(startTime=18.37, vanishDuration=2)
 
 sceneAnimator.renderAnimation()
 
