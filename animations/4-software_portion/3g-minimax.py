@@ -471,7 +471,7 @@ class Message:
 videoWidth = 3840
 videoHeight = 2160
 fps = 30
-videoDuration = 100
+videoDuration = 200
 sceneAnimator = SceneAnimation(videoWidth=videoWidth, videoHeight=videoHeight, fps=fps, videoDuration=videoDuration,
                                outputFile='4.20,4.21,4.22,4.23,4.24,4.25,4.28,4.29,4.30,4.31.mp4')
 textX = 0.075
@@ -672,7 +672,7 @@ smallDemoBoard7 = SmallDemoBoard(sceneAnimator=sceneAnimator, x=board6And7x, y=b
                                  pieceLayout=[[None, 'white_knight', 'black_king'],
                                               ['black_queen', None, 'white_rook'],
                                               ['white_king', None, None]],
-                                 text="Value: -10,000",
+                                 text="Value: -10,001",
                                  branchInfoList=[],
                                  horizontalSpacingBetweenLines=depth2horizontalSpacingBetweenLines,
                                  verticalSpacingBetweenBoards=depth2verticalSpacingBetweenBoards,
@@ -859,7 +859,7 @@ smallDemoBoard13 = SmallDemoBoard(sceneAnimator=sceneAnimator, x=board13And12x, 
                                  videoWidth=videoWidth, videoHeight=videoHeight)
 # draw in board 8,9,10,11,12,13
 drawDuration = .5
-timeUntilFinalPositionHighlight = 26
+timeUntilFinalPositionHighlight = 56.5
 finalPositionOutLineDrawInFinished = currentTimeInAnimation + drawDuration
 smallDemoBoard8.drawInChessSquare(startTime=currentTimeInAnimation, drawDuration=drawDuration, holdDuration=videoDuration)
 smallDemoBoard8.drawInPieces(startTime=currentTimeInAnimation, drawDuration=drawDuration, holdDuration=videoDuration)
@@ -967,13 +967,15 @@ smallDemoBoard7.drawInBranches(startTime=currentTimeInAnimation+ 26, drawDuratio
 
 currentTimeInAnimation += sectionDuration
 #4.24##############################################################################################
-"""
-currentTimeInAnimation += branchDrawDuration
+sectionDuration = 35
+currentTimeInAnimation += sectionDuration
+#4.25##############################################################################################
+#
 print(f"The current animation time is {currentTimeInAnimation}.\nThe outline finished drawing at {finalPositionOutLineDrawInFinished}.\nThe 'timeUntilFinalPositionHighlight' should be set to {currentTimeInAnimation - finalPositionOutLineDrawInFinished}.")
 
 
 # Make the final positions flash pink
-numberOfFlashes = 5
+numberOfFlashes = 7
 cycleDuration = 1
 for i in range(numberOfFlashes):
     holdDuration = cycleDuration/2
@@ -1001,48 +1003,56 @@ for i in range(numberOfFlashes):
 
     currentTimeInAnimation += cycleDuration
 
+#4.28##############################################################################################
+sectionDuration = 35
 
 # Draw in the final position values
 textDrawDuration = 1
-currentTimeInAnimation += 1
-smallDemoBoard7.drawInMainText(startTime=currentTimeInAnimation, drawDuration=textDrawDuration, holdDuration=videoDuration)
-currentTimeInAnimation += 1
-smallDemoBoard13.drawInMainText(startTime=currentTimeInAnimation, drawDuration=textDrawDuration, holdDuration=videoDuration)
-currentTimeInAnimation += 1
-smallDemoBoard12.drawInMainText(startTime=currentTimeInAnimation, drawDuration=textDrawDuration, holdDuration=videoDuration)
-currentTimeInAnimation += 1
-smallDemoBoard11.drawInMainText(startTime=currentTimeInAnimation, drawDuration=textDrawDuration, holdDuration=videoDuration)
-currentTimeInAnimation += 1
-smallDemoBoard10.drawInMainText(startTime=currentTimeInAnimation, drawDuration=textDrawDuration, holdDuration=videoDuration)
-currentTimeInAnimation += 1
-smallDemoBoard9.drawInMainText(startTime=currentTimeInAnimation, drawDuration=textDrawDuration, holdDuration=videoDuration)
-currentTimeInAnimation += 1
-smallDemoBoard8.drawInMainText(startTime=currentTimeInAnimation, drawDuration=textDrawDuration, holdDuration=videoDuration)
-currentTimeInAnimation += 1
+#currentTimeInAnimation += 1
+smallDemoBoard7.drawInMainText(startTime=currentTimeInAnimation+15.41, drawDuration=textDrawDuration, holdDuration=videoDuration)
+#currentTimeInAnimation += 1
+smallDemoBoard13.drawInMainText(startTime=currentTimeInAnimation+4, drawDuration=textDrawDuration, holdDuration=videoDuration)
+#currentTimeInAnimation += 1
+smallDemoBoard12.drawInMainText(startTime=currentTimeInAnimation+4, drawDuration=textDrawDuration, holdDuration=videoDuration)
+#currentTimeInAnimation += 1
+smallDemoBoard11.drawInMainText(startTime=currentTimeInAnimation+4, drawDuration=textDrawDuration, holdDuration=videoDuration)
+#currentTimeInAnimation += 1
+smallDemoBoard10.drawInMainText(startTime=currentTimeInAnimation+4, drawDuration=textDrawDuration, holdDuration=videoDuration)
+#currentTimeInAnimation += 1
+smallDemoBoard9.drawInMainText(startTime=currentTimeInAnimation+4, drawDuration=textDrawDuration, holdDuration=videoDuration)
+#currentTimeInAnimation += 1
+smallDemoBoard8.drawInMainText(startTime=currentTimeInAnimation+4, drawDuration=textDrawDuration, holdDuration=videoDuration)
+#currentTimeInAnimation += 1
 print(currentTimeInAnimation)
-
+currentTimeInAnimation += sectionDuration
+#4.29##############################################################################################
+sectionDuration = 29.00
 # Passing the position values back up the tree
 # 3 depth
 textMoveDuration = 2
-smallDemoBoard9.moveMainText(startTime=currentTimeInAnimation, duration=textMoveDuration, xDelta=-board9xDelta, yDelta=-board9yDelta)
-currentTimeInAnimation += textMoveDuration
+smallDemoBoard9.moveMainText(startTime=currentTimeInAnimation+14.16, duration=textMoveDuration, xDelta=-board9xDelta, yDelta=-board9yDelta)
+#currentTimeInAnimation += textMoveDuration
 
-smallDemoBoard11.moveMainText(startTime=currentTimeInAnimation, duration=textMoveDuration, xDelta=-board11xDelta, yDelta=-board11yDelta)
-currentTimeInAnimation += textMoveDuration
+smallDemoBoard11.moveMainText(startTime=currentTimeInAnimation+14.16, duration=textMoveDuration, xDelta=-board11xDelta, yDelta=-board11yDelta)
+#currentTimeInAnimation += textMoveDuration
 
-smallDemoBoard13.moveMainText(startTime=currentTimeInAnimation, duration=textMoveDuration, xDelta=-board13xDelta, yDelta=-board13yDelta)
-currentTimeInAnimation += textMoveDuration
-
+smallDemoBoard13.moveMainText(startTime=currentTimeInAnimation+14.16, duration=textMoveDuration, xDelta=-board13xDelta, yDelta=-board13yDelta)
+#currentTimeInAnimation += textMoveDuration
+currentTimeInAnimation += sectionDuration
+#4.30##############################################################################################
+sectionDuration = 13
 # 2 depth
-smallDemoBoard9.moveMainText(startTime=currentTimeInAnimation, duration=textMoveDuration, xDelta=-board4xDelta, yDelta=-board4yDelta)
-currentTimeInAnimation += textMoveDuration
+smallDemoBoard9.moveMainText(startTime=currentTimeInAnimation+10.18, duration=textMoveDuration, xDelta=-board4xDelta, yDelta=-board4yDelta)
+#currentTimeInAnimation += textMoveDuration
 
-smallDemoBoard7.moveMainText(startTime=currentTimeInAnimation, duration=textMoveDuration, xDelta=-board7xDelta, yDelta=-board7yDelta)
-currentTimeInAnimation += textMoveDuration
-
+smallDemoBoard7.moveMainText(startTime=currentTimeInAnimation+10.18, duration=textMoveDuration, xDelta=-board7xDelta, yDelta=-board7yDelta)
+#currentTimeInAnimation += textMoveDuration
+currentTimeInAnimation += sectionDuration
+#4.31##############################################################################################
+sectionDuration = 23.67
 # 1 depth
-smallDemoBoard9.moveMainText(startTime=currentTimeInAnimation, duration=textMoveDuration, xDelta=-board2xDelta, yDelta=-board2yDelta)
-currentTimeInAnimation += textMoveDuration
+smallDemoBoard9.moveMainText(startTime=currentTimeInAnimation + 4, duration=textMoveDuration, xDelta=-board2xDelta, yDelta=-board2yDelta)
+#currentTimeInAnimation += textMoveDuration
 print(currentTimeInAnimation)
 
 # Demonstrating the chose move
@@ -1069,14 +1079,15 @@ smallDemoBoardFinalMove.drawInChessSquare(startTime=currentTimeInAnimation, draw
 smallDemoBoardFinalMove.drawInPieces(startTime=currentTimeInAnimation, drawDuration=drawDuration, holdDuration=videoDuration)
 smallDemoBoardFinalMove.drawInBoardOutline(startTime=currentTimeInAnimation, drawDuration=drawDuration, holdDuration=videoDuration, startDrawProportion=0.0,
                                    endDrawProportion=0.3333)
-currentTimeInAnimation += drawDuration
+#currentTimeInAnimation += drawDuration
 
 moveDuration = 2
-smallDemoBoardFinalMove.movePiece(startX=2, startY=1, endX=0, endY=1, startTime=currentTimeInAnimation, duration=moveDuration)
-currentTimeInAnimation += moveDuration
+smallDemoBoardFinalMove.movePiece(startX=2, startY=1, endX=0, endY=1, startTime=currentTimeInAnimation+17.77, duration=moveDuration)
+#currentTimeInAnimation += moveDuration
+currentTimeInAnimation += sectionDuration
 print(currentTimeInAnimation)
 
-"""
+
 
 
 """
