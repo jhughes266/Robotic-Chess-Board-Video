@@ -471,7 +471,7 @@ class Message:
 videoWidth = 3840
 videoHeight = 2160
 fps = 30
-videoDuration = 50
+videoDuration = 100
 sceneAnimator = SceneAnimation(videoWidth=videoWidth, videoHeight=videoHeight, fps=fps, videoDuration=videoDuration,
                                outputFile='4.20,4.21,4.22,4.23,4.24,4.25,4.28,4.29,4.30,4.31.mp4')
 textX = 0.075
@@ -553,7 +553,7 @@ smallDemoBoard3 = SmallDemoBoard(sceneAnimator=sceneAnimator, x=board1x, y=board
 
 currentTimeInAnimation = 0
 #4.20##############################################################################################
-sectionDuration = 20
+sectionDuration = 22.40
 #Draw in the first 3 chess boards 1 will be the root the others will be transported down branches
 drawDuration = 2
 smallDemoBoard1.drawInChessSquare(startTime=currentTimeInAnimation + 1, drawDuration=drawDuration, holdDuration=videoDuration)
@@ -572,7 +572,7 @@ smallDemoBoard3.drawInBoardOutline(startTime=currentTimeInAnimation + 1, drawDur
                                    endDrawProportion=0.3333)
 
 textDrawDuration = 1
-white1.drawInText(startTime=currentTimeInAnimation + 8,drawDuration=textDrawDuration, holdDuration=videoDuration)
+white1.drawInText(startTime=currentTimeInAnimation + 10,drawDuration=textDrawDuration, holdDuration=videoDuration)
 currentTimeInAnimation += sectionDuration
 
 #4.21##############################################################################################
@@ -603,8 +603,9 @@ branchDrawDuration = 2
 smallDemoBoard1.drawInBranches(startTime=currentTimeInAnimation + 8.78, drawDuration=branchDrawDuration, holdDuration=videoDuration)
 #currentTimeInAnimation += branchDrawDuration
 currentTimeInAnimation += sectionDuration
-"""
-###############
+
+#4.22##############################################################################################
+sectionDuration = 22
 # Create and draw in new boards 4,5,6,7,
 board4And5x = board1x + board2xDelta + 0.0035
 #added a small vertical offset as it was slightly unaligned
@@ -684,8 +685,8 @@ smallDemoBoard7 = SmallDemoBoard(sceneAnimator=sceneAnimator, x=board6And7x, y=b
 drawDuration = .5
 
 black1 = Message(sceneAnimator=sceneAnimator, x=textX, y=board4And5y, message='Blacks Turn', colour=(255,255,255), videoWidth=videoWidth, videoHeight=videoHeight, fps=fps)
-black1.drawInText(startTime=currentTimeInAnimation,drawDuration=drawDuration, holdDuration=videoDuration)
-currentTimeInAnimation += drawDuration
+black1.drawInText(startTime=currentTimeInAnimation + 1.10,drawDuration=drawDuration, holdDuration=videoDuration)
+#currentTimeInAnimation += drawDuration
 
 smallDemoBoard4.drawInChessSquare(startTime=currentTimeInAnimation, drawDuration=drawDuration, holdDuration=videoDuration)
 smallDemoBoard4.drawInPieces(startTime=currentTimeInAnimation, drawDuration=drawDuration, holdDuration=videoDuration)
@@ -711,52 +712,54 @@ smallDemoBoard7.drawInBoardOutline(startTime=currentTimeInAnimation, drawDuratio
 
 # board 7 move to place
 moveDuration = 2
-smallDemoBoard7.movePiece(startX=0, startY=1, endX=0, endY=2, startTime=currentTimeInAnimation, duration=moveDuration)
-currentTimeInAnimation += moveDuration
+smallDemoBoard7.movePiece(startX=0, startY=1, endX=0, endY=2, startTime=currentTimeInAnimation + 2, duration=moveDuration)
+#currentTimeInAnimation += moveDuration
 boardMoveDuration = 2
 board7xDelta = -depth1horizontalSpacingBetweenLinesA/2
 board7yDelta = depth0verticalSpacingBetweenBoards + squareWidth*4*(videoWidth / videoHeight)
-smallDemoBoard7.move(startTime=currentTimeInAnimation, duration=boardMoveDuration, xDelta=board7xDelta, yDelta=board7yDelta)
-currentTimeInAnimation += boardMoveDuration
+smallDemoBoard7.move(startTime=currentTimeInAnimation + 4, duration=boardMoveDuration, xDelta=board7xDelta, yDelta=board7yDelta)
+#currentTimeInAnimation += boardMoveDuration
 
 # board 6 move to place
 moveDuration = 2
-smallDemoBoard6.movePiece(startX=2, startY=0, endX=2, endY=1, startTime=currentTimeInAnimation, duration=moveDuration)
-currentTimeInAnimation += moveDuration
+smallDemoBoard6.movePiece(startX=2, startY=0, endX=2, endY=1, startTime=currentTimeInAnimation + 6, duration=moveDuration)
+#currentTimeInAnimation += moveDuration
 boardMoveDuration = 2
 board6xDelta = +depth1horizontalSpacingBetweenLinesA/2
 board6yDelta = depth0verticalSpacingBetweenBoards + squareWidth*4*(videoWidth / videoHeight)
-smallDemoBoard6.move(startTime=currentTimeInAnimation, duration=boardMoveDuration, xDelta=board6xDelta, yDelta=board6yDelta)
+smallDemoBoard6.move(startTime=currentTimeInAnimation + 8, duration=boardMoveDuration, xDelta=board6xDelta, yDelta=board6yDelta)
 currentTimeInAnimation += boardMoveDuration
 
 # board 5 move to place
 moveDuration = 2
-smallDemoBoard5.movePiece(startX=2, startY=0, endX=2, endY=1, startTime=currentTimeInAnimation, duration=moveDuration)
-currentTimeInAnimation += moveDuration
+smallDemoBoard5.movePiece(startX=2, startY=0, endX=2, endY=1, startTime=currentTimeInAnimation + 10, duration=moveDuration)
+#currentTimeInAnimation += moveDuration
 boardMoveDuration = 2
 board5xDelta = -depth1horizontalSpacingBetweenLinesB/2
 board5yDelta = depth0verticalSpacingBetweenBoards + squareWidth*4*(videoWidth / videoHeight)
-smallDemoBoard5.move(startTime=currentTimeInAnimation, duration=boardMoveDuration, xDelta=board5xDelta, yDelta=board5yDelta)
-currentTimeInAnimation += boardMoveDuration
+smallDemoBoard5.move(startTime=currentTimeInAnimation + 12, duration=boardMoveDuration, xDelta=board5xDelta, yDelta=board5yDelta)
+#currentTimeInAnimation += boardMoveDuration
 
 # board 4 move to place
 moveDuration = 2
-smallDemoBoard4.movePiece(startX=1, startY=0, endX=0, endY=1, startTime=currentTimeInAnimation, duration=moveDuration)
-currentTimeInAnimation += moveDuration
+smallDemoBoard4.movePiece(startX=1, startY=0, endX=0, endY=1, startTime=currentTimeInAnimation + 14, duration=moveDuration)
+#currentTimeInAnimation += moveDuration
 boardMoveDuration = 2
 board4xDelta = +depth1horizontalSpacingBetweenLinesB/2
 board4yDelta = depth0verticalSpacingBetweenBoards + squareWidth*4*(videoWidth / videoHeight)
-smallDemoBoard4.move(startTime=currentTimeInAnimation, duration=boardMoveDuration, xDelta=board4xDelta, yDelta=board4yDelta)
-currentTimeInAnimation += boardMoveDuration
+smallDemoBoard4.move(startTime=currentTimeInAnimation + 16, duration=boardMoveDuration, xDelta=board4xDelta, yDelta=board4yDelta)
+#currentTimeInAnimation += boardMoveDuration
 
 # Draw in branches down to 2 depth
 branchDrawDuration = 2
-smallDemoBoard3.drawInBranches(startTime=currentTimeInAnimation, drawDuration=branchDrawDuration, holdDuration=videoDuration)
-smallDemoBoard2.drawInBranches(startTime=currentTimeInAnimation, drawDuration=branchDrawDuration, holdDuration=videoDuration)
-currentTimeInAnimation += branchDrawDuration
+smallDemoBoard3.drawInBranches(startTime=currentTimeInAnimation + 18, drawDuration=branchDrawDuration, holdDuration=videoDuration)
+smallDemoBoard2.drawInBranches(startTime=currentTimeInAnimation + 18, drawDuration=branchDrawDuration, holdDuration=videoDuration)
+#currentTimeInAnimation += branchDrawDuration
+currentTimeInAnimation += sectionDuration
 
 
-
+#4.23##############################################################################################
+sectionDrawDuration = 30
 
 # Create and draw in new boards 8,9,10,11,12,13
 board9And8x = board4And5x + board4xDelta + 0.002
@@ -890,78 +893,81 @@ smallDemoBoard13.drawInBoardOutline(startTime=currentTimeInAnimation, drawDurati
 
 white2 = Message(sceneAnimator=sceneAnimator, x=textX, y=board9And8y, message='Whites Turn', colour=(255,255,255), videoWidth=videoWidth, videoHeight=videoHeight, fps=fps)
 
-white2.drawInText(startTime=currentTimeInAnimation,drawDuration=drawDuration, holdDuration=videoDuration)
+white2.drawInText(startTime=currentTimeInAnimation + 1.10,drawDuration=drawDuration, holdDuration=videoDuration)
 
-currentTimeInAnimation += drawDuration
+#currentTimeInAnimation += drawDuration
 
 # board 13 move to place
 moveDuration = 2
-smallDemoBoard13.movePiece(startX=0, startY=2, endX=0, endY=1, startTime=currentTimeInAnimation, duration=moveDuration)
-currentTimeInAnimation += moveDuration
+smallDemoBoard13.movePiece(startX=0, startY=2, endX=0, endY=1, startTime=currentTimeInAnimation + 2, duration=moveDuration)
+#currentTimeInAnimation += moveDuration
 boardMoveDuration = 2
 board13xDelta = -depth2horizontalSpacingBetweenLines
 board13yDelta = depth2verticalSpacingBetweenBoards + squareWidth*4*(videoWidth / videoHeight)
-smallDemoBoard13.move(startTime=currentTimeInAnimation, duration=boardMoveDuration, xDelta=board13xDelta, yDelta=board13yDelta)
-currentTimeInAnimation += boardMoveDuration
+smallDemoBoard13.move(startTime=currentTimeInAnimation + 4, duration=boardMoveDuration, xDelta=board13xDelta, yDelta=board13yDelta)
+#currentTimeInAnimation += boardMoveDuration
 
 # board 12 move to place
 moveDuration = 2
-smallDemoBoard12.movePiece(startX=0, startY=2, endX=1, endY=2, startTime=currentTimeInAnimation, duration=moveDuration)
-currentTimeInAnimation += moveDuration
+smallDemoBoard12.movePiece(startX=0, startY=2, endX=1, endY=2, startTime=currentTimeInAnimation + 6, duration=moveDuration)
+#currentTimeInAnimation += moveDuration
 boardMoveDuration = 2
 board12xDelta = depth2horizontalSpacingBetweenLines
 board12yDelta = depth2verticalSpacingBetweenBoards + squareWidth*4*(videoWidth / videoHeight)
-smallDemoBoard12.move(startTime=currentTimeInAnimation, duration=boardMoveDuration, xDelta=board12xDelta, yDelta=board12yDelta)
-currentTimeInAnimation += boardMoveDuration
+smallDemoBoard12.move(startTime=currentTimeInAnimation + 8, duration=boardMoveDuration, xDelta=board12xDelta, yDelta=board12yDelta)
+#currentTimeInAnimation += boardMoveDuration
 
 # board 11 move to place
 moveDuration = 2
-smallDemoBoard11.movePiece(startX=0, startY=1, endX=2, endY=1, startTime=currentTimeInAnimation, duration=moveDuration)
-currentTimeInAnimation += moveDuration
+smallDemoBoard11.movePiece(startX=0, startY=1, endX=2, endY=1, startTime=currentTimeInAnimation + 10, duration=moveDuration)
+#currentTimeInAnimation += moveDuration
 boardMoveDuration = 2
 board11xDelta = -depth2horizontalSpacingBetweenLines
 board11yDelta = depth2verticalSpacingBetweenBoards + squareWidth*4*(videoWidth / videoHeight)
-smallDemoBoard11.move(startTime=currentTimeInAnimation, duration=boardMoveDuration, xDelta=board11xDelta, yDelta=board11yDelta)
-currentTimeInAnimation += boardMoveDuration
+smallDemoBoard11.move(startTime=currentTimeInAnimation + 12, duration=boardMoveDuration, xDelta=board11xDelta, yDelta=board11yDelta)
+#currentTimeInAnimation += boardMoveDuration
 
 # board 10 move to place
 moveDuration = 2
-smallDemoBoard10.movePiece(startX=2, startY=2, endX=1, endY=0, startTime=currentTimeInAnimation, duration=moveDuration)
-currentTimeInAnimation += moveDuration
+smallDemoBoard10.movePiece(startX=2, startY=2, endX=1, endY=0, startTime=currentTimeInAnimation + 14, duration=moveDuration)
+#currentTimeInAnimation += moveDuration
 boardMoveDuration = 2
 board10xDelta = depth2horizontalSpacingBetweenLines
 board10yDelta = depth2verticalSpacingBetweenBoards + squareWidth*4*(videoWidth / videoHeight)
-smallDemoBoard10.move(startTime=currentTimeInAnimation, duration=boardMoveDuration, xDelta=board10xDelta, yDelta=board10yDelta)
-currentTimeInAnimation += boardMoveDuration
+smallDemoBoard10.move(startTime=currentTimeInAnimation + 16, duration=boardMoveDuration, xDelta=board10xDelta, yDelta=board10yDelta)
+#currentTimeInAnimation += boardMoveDuration
 
 # board 9 move to place
 moveDuration = 2
-smallDemoBoard9.movePiece(startX=2, startY=2, endX=0, endY=1, startTime=currentTimeInAnimation, duration=moveDuration)
-currentTimeInAnimation += moveDuration
+smallDemoBoard9.movePiece(startX=2, startY=2, endX=0, endY=1, startTime=currentTimeInAnimation + 18, duration=moveDuration)
+#currentTimeInAnimation += moveDuration
 boardMoveDuration = 2
 board9xDelta = -depth2horizontalSpacingBetweenLines
 board9yDelta = depth2verticalSpacingBetweenBoards + squareWidth*4*(videoWidth / videoHeight)
-smallDemoBoard9.move(startTime=currentTimeInAnimation, duration=boardMoveDuration, xDelta=board9xDelta, yDelta=board9yDelta)
-currentTimeInAnimation += boardMoveDuration
+smallDemoBoard9.move(startTime=currentTimeInAnimation + 20, duration=boardMoveDuration, xDelta=board9xDelta, yDelta=board9yDelta)
+#currentTimeInAnimation += boardMoveDuration
 
 # board 8 move to place
 moveDuration = 2
-smallDemoBoard8.movePiece(startX=0, startY=2, endX=1, endY=2, startTime=currentTimeInAnimation, duration=moveDuration)
-currentTimeInAnimation += moveDuration
+smallDemoBoard8.movePiece(startX=0, startY=2, endX=1, endY=2, startTime=currentTimeInAnimation + 22, duration=moveDuration)
+#currentTimeInAnimation += moveDuration
 boardMoveDuration = 2
 board8xDelta = depth2horizontalSpacingBetweenLines
 board8yDelta = depth2verticalSpacingBetweenBoards + squareWidth*4*(videoWidth / videoHeight)
-smallDemoBoard8.move(startTime=currentTimeInAnimation, duration=boardMoveDuration, xDelta=board8xDelta, yDelta=board8yDelta)
-currentTimeInAnimation += boardMoveDuration
+smallDemoBoard8.move(startTime=currentTimeInAnimation + 24, duration=boardMoveDuration, xDelta=board8xDelta, yDelta=board8yDelta)
+#currentTimeInAnimation += boardMoveDuration
 
 
 # Draw in branches down to 3 depth
 branchDrawDuration = 2
-smallDemoBoard4.drawInBranches(startTime=currentTimeInAnimation, drawDuration=branchDrawDuration, holdDuration=videoDuration)
-smallDemoBoard5.drawInBranches(startTime=currentTimeInAnimation, drawDuration=branchDrawDuration, holdDuration=videoDuration)
-smallDemoBoard6.drawInBranches(startTime=currentTimeInAnimation, drawDuration=branchDrawDuration, holdDuration=videoDuration)
-smallDemoBoard7.drawInBranches(startTime=currentTimeInAnimation, drawDuration=branchDrawDuration, holdDuration=videoDuration)
+smallDemoBoard4.drawInBranches(startTime=currentTimeInAnimation + 26, drawDuration=branchDrawDuration, holdDuration=videoDuration)
+smallDemoBoard5.drawInBranches(startTime=currentTimeInAnimation+ 26, drawDuration=branchDrawDuration, holdDuration=videoDuration)
+smallDemoBoard6.drawInBranches(startTime=currentTimeInAnimation+ 26, drawDuration=branchDrawDuration, holdDuration=videoDuration)
+smallDemoBoard7.drawInBranches(startTime=currentTimeInAnimation+ 26, drawDuration=branchDrawDuration, holdDuration=videoDuration)
 
+currentTimeInAnimation += sectionDuration
+#4.24##############################################################################################
+"""
 currentTimeInAnimation += branchDrawDuration
 print(f"The current animation time is {currentTimeInAnimation}.\nThe outline finished drawing at {finalPositionOutLineDrawInFinished}.\nThe 'timeUntilFinalPositionHighlight' should be set to {currentTimeInAnimation - finalPositionOutLineDrawInFinished}.")
 
