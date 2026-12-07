@@ -495,11 +495,13 @@ class SmallDemoBoard:
                     continue
                 moveAnimation.addPrimitive(primitive)
 
-        moveAnimation.addPrimitive(self.__mainText)
         moveAnimation.addPrimitive(self.__moveableMainText)
 
         for primitive in self.__boardCrossOutPrimitives:
             moveAnimation.addPrimitive(primitive)
+
+        moveAnimation.addPrimitive(self.__mainText)
+
 
         self.__sceneAnimator.addPrimitiveAnimation(moveAnimation)
 
@@ -574,9 +576,9 @@ class EntireAnimationMover:
 videoWidth = int(3840)
 videoHeight = int(2160)
 fps = 30
-videoDuration = 200
+videoDuration = 300
 sceneAnimator = SceneAnimation(videoWidth=videoWidth, videoHeight=videoHeight, fps=fps, videoDuration=videoDuration,
-                               outputFile='3h-path_finding.mp4')
+                               outputFile='4.37,4.44,4.45,4.46,4.47,4.48,4.49.mp4')
 
 entireAnimationMover = EntireAnimationMover(sceneAnimator)
 
@@ -603,8 +605,8 @@ smallDemoBoard1 = SmallDemoBoard(sceneAnimator=sceneAnimator, x=board1x, y=board
                                               ['white_pawn', 'white_pawn', 'white_pawn'],
                                               ['white_rook', 'white_knight', 'white_bishop']],
                                  text="Distance: 3",
-                                 branchInfoList=[BranchInfo('c3->b1', 'solid', 0.6),
-                                                 BranchInfo('c2->a2', 'solid', 0.6)
+                                 branchInfoList=[BranchInfo('a2->a3', 'solid', 0.6),
+                                                 BranchInfo('b2->b3', 'solid', 0.6)
                                                  ],
                                  horizontalSpacingBetweenLines=depth0horizontalSpacingBetweenLines,
                                  verticalSpacingBetweenBoards=depth0verticalSpacingBetweenBoards,
@@ -624,8 +626,8 @@ smallDemoBoard2 = SmallDemoBoard(sceneAnimator=sceneAnimator, x=board1x, y=board
                                               ['white_pawn', 'white_pawn', 'white_pawn'],
                                               ['white_rook', 'white_knight', 'white_bishop']],
                                  text="Distance: 4",
-                                 branchInfoList=[BranchInfo('c1->c2', 'solid', 0.6),
-                                                 BranchInfo('b1->a2', 'solid', 0.6)],
+                                 branchInfoList=[BranchInfo('b1->b2', 'solid', 0.6),
+                                                 BranchInfo('b3->b2', 'solid', 0.6)],
                                  horizontalSpacingBetweenLines=depth1horizontalSpacingBetweenLinesB,
                                  verticalSpacingBetweenBoards=depth1verticalSpacingBetweenBoards,
                                  squareCoordinateTextScale=1.5,
@@ -633,7 +635,7 @@ smallDemoBoard2 = SmallDemoBoard(sceneAnimator=sceneAnimator, x=board1x, y=board
                                  xPerimeterSpacingFromTop=xPerimeterSpacingFromTop,
                                  videoWidth=videoWidth, videoHeight=videoHeight,
                                  dashedBranch=True,
-                                 dashedBranchLengthProportion=0.15,
+                                 dashedBranchLengthProportion=0.15*0.5,
                                  dashedBranchTextProportion=1)
 entireAnimationMover.addEntityToMoveList(smallDemoBoard2)
 
@@ -643,8 +645,8 @@ smallDemoBoard3 = SmallDemoBoard(sceneAnimator=sceneAnimator, x=board1x, y=board
                                               ['white_pawn', 'white_pawn', 'white_pawn'],
                                               ['white_rook', 'white_knight', 'white_bishop']],
                                  text="Distance: 4",
-                                 branchInfoList=[BranchInfo('a2->a3', 'solid', 0.6),
-                                                 BranchInfo('c1->c2', 'solid', 0.6)],
+                                 branchInfoList=[BranchInfo('a1->a2', 'solid', 0.6),
+                                                 BranchInfo('b2->b3', 'solid', 0.6)],
                                  horizontalSpacingBetweenLines=depth1horizontalSpacingBetweenLinesA,
                                  verticalSpacingBetweenBoards=depth1verticalSpacingBetweenBoards,
                                  squareCoordinateTextScale=1.5,
@@ -652,74 +654,86 @@ smallDemoBoard3 = SmallDemoBoard(sceneAnimator=sceneAnimator, x=board1x, y=board
                                  xPerimeterSpacingFromTop=xPerimeterSpacingFromTop,
                                  videoWidth=videoWidth, videoHeight=videoHeight,
                                  dashedBranch=True,
-                                 dashedBranchLengthProportion=0.15,
+                                 dashedBranchLengthProportion=0.15*0.5,
                                  dashedBranchTextProportion=1)
 entireAnimationMover.addEntityToMoveList(smallDemoBoard3)
 
 
 
 currentTimeInAnimation = 0
+# 4.37 #################################################################################################################
+sectionDuration = 10
 #Draw in the first 3 chess boards 1 will be the root the others will be transported down branches
-tempTimeDiv = 4
+tempTimeDiv = 1
 drawDuration = 2/tempTimeDiv
-smallDemoBoard1.drawInChessSquare(startTime=currentTimeInAnimation, drawDuration=drawDuration, holdDuration=videoDuration)
-smallDemoBoard1.drawInPieces(startTime=currentTimeInAnimation, drawDuration=drawDuration, holdDuration=videoDuration)
-smallDemoBoard1.drawInBoardOutline(startTime=currentTimeInAnimation, drawDuration=drawDuration, holdDuration=videoDuration, startDrawProportion=0.0,
-                                   endDrawProportion=0.3333)
-smallDemoBoard1.drawInMainText(startTime=currentTimeInAnimation, drawDuration=drawDuration, holdDuration=videoDuration)
-
-smallDemoBoard2.drawInChessSquare(startTime=currentTimeInAnimation, drawDuration=drawDuration, holdDuration=videoDuration)
-smallDemoBoard2.drawInPieces(startTime=currentTimeInAnimation, drawDuration=drawDuration, holdDuration=videoDuration)
-smallDemoBoard2.drawInBoardOutline(startTime=currentTimeInAnimation, drawDuration=drawDuration, holdDuration=videoDuration, startDrawProportion=0.0,
+smallDemoBoard1.drawInChessSquare(startTime=currentTimeInAnimation + 1, drawDuration=drawDuration, holdDuration=videoDuration)
+smallDemoBoard1.drawInPieces(startTime=currentTimeInAnimation + 1, drawDuration=drawDuration, holdDuration=videoDuration)
+smallDemoBoard1.drawInBoardOutline(startTime=currentTimeInAnimation + 1, drawDuration=drawDuration, holdDuration=videoDuration, startDrawProportion=0.0,
                                    endDrawProportion=0.3333)
 
-smallDemoBoard3.drawInChessSquare(startTime=currentTimeInAnimation, drawDuration=drawDuration, holdDuration=videoDuration)
-smallDemoBoard3.drawInPieces(startTime=currentTimeInAnimation, drawDuration=drawDuration, holdDuration=videoDuration)
-smallDemoBoard3.drawInBoardOutline(startTime=currentTimeInAnimation, drawDuration=drawDuration, holdDuration=videoDuration, startDrawProportion=0.0,
+smallDemoBoard2.drawInChessSquare(startTime=currentTimeInAnimation + 1, drawDuration=drawDuration, holdDuration=videoDuration)
+smallDemoBoard2.drawInPieces(startTime=currentTimeInAnimation + 1, drawDuration=drawDuration, holdDuration=videoDuration)
+smallDemoBoard2.drawInBoardOutline(startTime=currentTimeInAnimation + 1, drawDuration=drawDuration, holdDuration=videoDuration, startDrawProportion=0.0,
                                    endDrawProportion=0.3333)
-currentTimeInAnimation += drawDuration
 
+smallDemoBoard3.drawInChessSquare(startTime=currentTimeInAnimation + 1, drawDuration=drawDuration, holdDuration=videoDuration)
+smallDemoBoard3.drawInPieces(startTime=currentTimeInAnimation + 1, drawDuration=drawDuration, holdDuration=videoDuration)
+smallDemoBoard3.drawInBoardOutline(startTime=currentTimeInAnimation + 1, drawDuration=drawDuration, holdDuration=videoDuration, startDrawProportion=0.0,
+                                   endDrawProportion=0.3333)
+currentTimeInAnimation += sectionDuration
+
+# 4.44 #################################################################################################################
+sectionDuration = 12
+currentTimeInAnimation += sectionDuration
+
+# 4.45.1 #################################################################################################################
+sectionDuration = 22.00
+
+smallDemoBoard1.drawInMainText(startTime=currentTimeInAnimation + 3, drawDuration=1, holdDuration=videoDuration)
 # board 3 move to place
 moveDuration = 2
-smallDemoBoard3.movePiece(startX=0, startY=1, endX=0, endY=0, startTime=currentTimeInAnimation, duration=moveDuration)
-currentTimeInAnimation += moveDuration
+smallDemoBoard3.movePiece(startX=0, startY=1, endX=0, endY=0, startTime=currentTimeInAnimation + 4.50, duration=moveDuration)
+#currentTimeInAnimation += moveDuration
 boardMoveDuration = 2
 board3xDelta = -depth0horizontalSpacingBetweenLines/2
 board3yDelta = depth0verticalSpacingBetweenBoards + squareWidth*4*(videoWidth / videoHeight)
-smallDemoBoard3.move(startTime=currentTimeInAnimation, duration=boardMoveDuration, xDelta=board3xDelta, yDelta=board3yDelta)
-currentTimeInAnimation += boardMoveDuration
+smallDemoBoard3.move(startTime=currentTimeInAnimation + 6.50, duration=boardMoveDuration, xDelta=board3xDelta, yDelta=board3yDelta)
+#currentTimeInAnimation += boardMoveDuration
 
 # Board 2 move to place
 moveDuration = 2
-smallDemoBoard2.movePiece(startX=1, startY=1, endX=1, endY=0, startTime=currentTimeInAnimation, duration=moveDuration)
-currentTimeInAnimation += moveDuration
+smallDemoBoard2.movePiece(startX=1, startY=1, endX=1, endY=0, startTime=currentTimeInAnimation + 8.50, duration=moveDuration)
+#currentTimeInAnimation += moveDuration
 boardMoveDuration = 2
 board2xDelta = depth0horizontalSpacingBetweenLines/2
 board2yDelta = depth0verticalSpacingBetweenBoards + squareWidth*4*(videoWidth / videoHeight)
-smallDemoBoard2.move(startTime=currentTimeInAnimation, duration=boardMoveDuration, xDelta=board2xDelta, yDelta=board2yDelta)
-currentTimeInAnimation += boardMoveDuration
+smallDemoBoard2.move(startTime=currentTimeInAnimation + 10.50, duration=boardMoveDuration, xDelta=board2xDelta, yDelta=board2yDelta)
+#currentTimeInAnimation += boardMoveDuration
 
 
 # Draw in branches down to 1 depth
 branchDrawDuration = 2/tempTimeDiv
-smallDemoBoard1.drawInBranches(startTime=currentTimeInAnimation, drawDuration=branchDrawDuration, holdDuration=videoDuration)
-currentTimeInAnimation += branchDrawDuration
+smallDemoBoard1.drawInBranches(startTime=currentTimeInAnimation + 12.50, drawDuration=branchDrawDuration, holdDuration=videoDuration)
+#currentTimeInAnimation += branchDrawDuration
+currentTimeInAnimation += sectionDuration
 
+# 4.45.2 #################################################################################################################
+sectionDuration = 25
 # Apply expansion and reach colouration
 outlineDrawDuration = 2/tempTimeDiv
-smallDemoBoard1.drawInBoardOutline(startTime=currentTimeInAnimation, drawDuration=outlineDrawDuration, holdDuration=videoDuration, startDrawProportion=0.3333, endDrawProportion=0.66666)
-smallDemoBoard2.drawInBoardOutline(startTime=currentTimeInAnimation, drawDuration=outlineDrawDuration, holdDuration=videoDuration, startDrawProportion=0.3333, endDrawProportion=0.66666)
-smallDemoBoard3.drawInBoardOutline(startTime=currentTimeInAnimation, drawDuration=outlineDrawDuration, holdDuration=videoDuration, startDrawProportion=0.3333, endDrawProportion=0.66666)
-currentTimeInAnimation += outlineDrawDuration
+smallDemoBoard1.drawInBoardOutline(startTime=currentTimeInAnimation + 10, drawDuration=outlineDrawDuration, holdDuration=videoDuration, startDrawProportion=0.3333, endDrawProportion=0.66666)
+smallDemoBoard2.drawInBoardOutline(startTime=currentTimeInAnimation + 19, drawDuration=outlineDrawDuration, holdDuration=videoDuration, startDrawProportion=0.3333, endDrawProportion=0.66666)
+smallDemoBoard3.drawInBoardOutline(startTime=currentTimeInAnimation + 19, drawDuration=outlineDrawDuration, holdDuration=videoDuration, startDrawProportion=0.3333, endDrawProportion=0.66666)
+#currentTimeInAnimation += outlineDrawDuration
 drawTextDuration = 2/tempTimeDiv
-smallDemoBoard2.drawInMainText(startTime=currentTimeInAnimation, drawDuration=drawTextDuration, holdDuration=videoDuration)
-smallDemoBoard3.drawInMainText(startTime=currentTimeInAnimation, drawDuration=drawTextDuration, holdDuration=videoDuration)
+smallDemoBoard2.drawInMainText(startTime=currentTimeInAnimation + 21, drawDuration=drawTextDuration, holdDuration=videoDuration)
+smallDemoBoard3.drawInMainText(startTime=currentTimeInAnimation + 21, drawDuration=drawTextDuration, holdDuration=videoDuration)
 
 
 
+currentTimeInAnimation += sectionDuration
 
-
-
+# 4.46 #################################################################################################################
 # Create and draw in new boards 4,5,6,7,
 board4And5x = board1x + board2xDelta + 0.0035
 #added a small vertical offset as it was slightly unaligned
@@ -754,8 +768,8 @@ smallDemoBoard5 = SmallDemoBoard(sceneAnimator=sceneAnimator, x=board4And5x, y=b
                                               ['white_pawn', None , 'white_pawn'],
                                               ['white_rook', 'white_knight', 'white_bishop']],
                                  text="Distance: 3",
-                                 branchInfoList=[BranchInfo('a2->c2', 'solid', 0.8),
-                                                 BranchInfo('c3->b1', 'solid', 0.8)],
+                                 branchInfoList=[BranchInfo('b3->a3', 'solid', 0.8),
+                                                 BranchInfo('a1->b1', 'solid', 0.8)],
                                  horizontalSpacingBetweenLines=depth1horizontalSpacingBetweenLinesB,
                                  verticalSpacingBetweenBoards=depth1verticalSpacingBetweenBoards,
                                  squareCoordinateTextScale=1.5,
@@ -763,7 +777,7 @@ smallDemoBoard5 = SmallDemoBoard(sceneAnimator=sceneAnimator, x=board4And5x, y=b
                                  xPerimeterSpacingFromTop=xPerimeterSpacingFromTop,
                                  videoWidth=videoWidth, videoHeight=videoHeight,
                                  dashedBranch=True,
-                                 dashedBranchLengthProportion=0.15,
+                                 dashedBranchLengthProportion=0.15*0.5,
                                  dashedBranchTextProportion=1,
                                  firtColour=(0,255,0),
                                  secondColour=(0,0,255),
@@ -830,9 +844,11 @@ smallDemoBoard7.drawInBoardOutline(startTime=currentTimeInAnimation, drawDuratio
                                    endDrawProportion=0.3333)
 currentTimeInAnimation += drawDuration
 
+currentTimeInAnimation += 9
+
 # Expanding board 3
 # Indicating which board we will expand
-numberOfFlashes = 5
+numberOfFlashes = 3
 flashDuration = 1
 for i in range(numberOfFlashes):
     smallDemoBoard3.colourFlash(startTime=currentTimeInAnimation, drawDuration=flashDuration, holdDuration=0,
@@ -844,6 +860,7 @@ for i in range(numberOfFlashes):
 
     currentTimeInAnimation += 2 * flashDuration
 
+currentTimeInAnimation += 5
 # board 7 move to place
 moveDuration = 2
 smallDemoBoard7.movePiece(startX=0, startY=2, endX=0, endY=1, startTime=currentTimeInAnimation, duration=moveDuration)
@@ -873,14 +890,17 @@ currentTimeInAnimation += outlineDrawDuration
 branchDrawDuration = 2/tempTimeDiv
 smallDemoBoard3.drawInBranches(startTime=currentTimeInAnimation, drawDuration=branchDrawDuration, holdDuration=videoDuration)
 currentTimeInAnimation += branchDrawDuration
+# 4.47 #################################################################################################################
+sectionDuration = 11
 # Draw in distances
 drawTextDuration = 1/tempTimeDiv
-smallDemoBoard6.drawInMainText(startTime=currentTimeInAnimation, drawDuration=drawTextDuration, holdDuration=videoDuration)
-smallDemoBoard7.drawInMainText(startTime=currentTimeInAnimation, drawDuration=drawTextDuration, holdDuration=videoDuration)
-currentTimeInAnimation += drawTextDuration
+smallDemoBoard6.drawInMainText(startTime=currentTimeInAnimation + 7, drawDuration=drawTextDuration, holdDuration=videoDuration)
+smallDemoBoard7.drawInMainText(startTime=currentTimeInAnimation + 7, drawDuration=drawTextDuration, holdDuration=videoDuration)
+currentTimeInAnimation += sectionDuration
 
+# 4.48 #################################################################################################################
 # Expanding board 2
-numberOfFlashes = 5
+numberOfFlashes = 3
 flashDuration = 1
 for i in range(numberOfFlashes):
     smallDemoBoard2.colourFlash(startTime=currentTimeInAnimation, drawDuration=flashDuration, holdDuration=0,
@@ -961,8 +981,8 @@ smallDemoBoard9 = SmallDemoBoard(sceneAnimator=sceneAnimator, x=board8And9x, y=b
                                               ['white_pawn', 'white_knight', 'white_pawn'],
                                               ['white_rook', None, 'white_bishop']],
                                  text="Distance: 4",
-                                 branchInfoList=[BranchInfo('a2->c2', 'solid', 0.8),
-                                                 BranchInfo('c3->b1', 'solid', 0.8)],
+                                 branchInfoList=[BranchInfo('a3->b3', 'solid', 0.8),
+                                                 BranchInfo('b2->b3', 'solid', 0.8)],
                                  horizontalSpacingBetweenLines=depth1horizontalSpacingBetweenLinesB,
                                  verticalSpacingBetweenBoards=depth2verticalSpacingBetweenBoards,
                                  squareCoordinateTextScale=1.5,
@@ -970,7 +990,7 @@ smallDemoBoard9 = SmallDemoBoard(sceneAnimator=sceneAnimator, x=board8And9x, y=b
                                  xPerimeterSpacingFromTop=xPerimeterSpacingFromTop,
                                  videoWidth=videoWidth, videoHeight=videoHeight,
                                  dashedBranch=True,
-                                 dashedBranchLengthProportion=0.15,
+                                 dashedBranchLengthProportion=0.15*0.5,
                                  dashedBranchTextProportion=1,
                                  firtColour=(0,255,0),
                                  secondColour=(0,0,255),
@@ -992,7 +1012,7 @@ smallDemoBoard9.drawInBoardOutline(startTime=currentTimeInAnimation, drawDuratio
                                    endDrawProportion=0.3333)
 
 # Expanding board 5
-numberOfFlashes = 5
+numberOfFlashes = 3
 flashDuration = 1
 for i in range(numberOfFlashes):
     smallDemoBoard5.colourFlash(startTime=currentTimeInAnimation, drawDuration=flashDuration, holdDuration=0,
@@ -1058,8 +1078,8 @@ smallDemoBoard10 = SmallDemoBoard(sceneAnimator=sceneAnimator, x=board10And11x, 
                                               ['white_pawn', 'white_knight' , 'white_pawn'],
                                               ['white_rook', None , 'white_bishop']],
                                  text="Distance: 3",
-                                 branchInfoList=[BranchInfo('c2->a2', 'solid', 0.8),
-                                                 BranchInfo('a3->b3', 'solid', 0.8)],
+                                 branchInfoList=[BranchInfo('b3->c3', 'solid', 0.8),
+                                                 BranchInfo('c2->c3', 'solid', 0.8)],
                                  horizontalSpacingBetweenLines=depth1horizontalSpacingBetweenLinesB,
                                  verticalSpacingBetweenBoards=depth1verticalSpacingBetweenBoards,
                                  squareCoordinateTextScale=1.5,
@@ -1067,7 +1087,7 @@ smallDemoBoard10 = SmallDemoBoard(sceneAnimator=sceneAnimator, x=board10And11x, 
                                  xPerimeterSpacingFromTop=xPerimeterSpacingFromTop,
                                  videoWidth=videoWidth, videoHeight=videoHeight,
                                  dashedBranch=True,
-                                 dashedBranchLengthProportion=0.15,
+                                 dashedBranchLengthProportion=0.15*0.5,
                                  dashedBranchTextProportion=1,
                                  firtColour=(0,255,0),
                                  secondColour=(0,0,255),
@@ -1088,7 +1108,7 @@ smallDemoBoard11 = SmallDemoBoard(sceneAnimator=sceneAnimator, x=board10And11x, 
                                  xPerimeterSpacingFromTop=xPerimeterSpacingFromTop,
                                  videoWidth=videoWidth, videoHeight=videoHeight,
                                  dashedBranch=True,
-                                 dashedBranchLengthProportion=0.15,
+                                 dashedBranchLengthProportion=0.15*0.5,
                                  dashedBranchTextProportion=1,
                                  firtColour=(0,255,0)
                                  )
@@ -1109,7 +1129,7 @@ smallDemoBoard11.drawInBoardOutline(startTime=currentTimeInAnimation, drawDurati
                                    endDrawProportion=0.3333)
 
 # Expanding board 9
-numberOfFlashes = 5
+numberOfFlashes = 3
 flashDuration = 1
 for i in range(numberOfFlashes):
     smallDemoBoard9.colourFlash(startTime=currentTimeInAnimation, drawDuration=flashDuration, holdDuration=0,
@@ -1198,8 +1218,8 @@ smallDemoBoard13 = SmallDemoBoard(sceneAnimator=sceneAnimator, x=board12And13x, 
                                                ['white_pawn', None, 'white_pawn'],
                                                ['white_rook', None, 'white_bishop']],
                                   text="Distance: 2",
-                                 branchInfoList=[BranchInfo('a2->c2', 'solid', 0.8),
-                                                 BranchInfo('c3->b1', 'solid', 0.8)],
+                                 branchInfoList=[BranchInfo('a3->b3', 'solid', 0.8),
+                                                 BranchInfo('c1->b1', 'solid', 0.8)],
                                  horizontalSpacingBetweenLines=depth1horizontalSpacingBetweenLinesB,
                                  verticalSpacingBetweenBoards=depth2verticalSpacingBetweenBoards,
                                  squareCoordinateTextScale=1.5,
@@ -1207,7 +1227,7 @@ smallDemoBoard13 = SmallDemoBoard(sceneAnimator=sceneAnimator, x=board12And13x, 
                                  xPerimeterSpacingFromTop=xPerimeterSpacingFromTop,
                                  videoWidth=videoWidth, videoHeight=videoHeight,
                                  dashedBranch=True,
-                                 dashedBranchLengthProportion=0.15,
+                                 dashedBranchLengthProportion=0.15*0.5,
                                  dashedBranchTextProportion=1,
                                  firtColour=(0,255,0),
                                  secondColour=(0,0,255),
@@ -1230,7 +1250,7 @@ smallDemoBoard13.drawInBoardOutline(startTime=currentTimeInAnimation, drawDurati
 
 
 # Expanding board 10
-numberOfFlashes = 5
+numberOfFlashes = 3
 flashDuration = 1
 for i in range(numberOfFlashes):
     smallDemoBoard10.colourFlash(startTime=currentTimeInAnimation, drawDuration=flashDuration, holdDuration=0,
@@ -1310,7 +1330,7 @@ smallDemoBoard14 = SmallDemoBoard(sceneAnimator=sceneAnimator, x=board14And15x, 
                                  xPerimeterSpacingFromTop=xPerimeterSpacingFromTop,
                                  videoWidth=videoWidth, videoHeight=videoHeight,
                                  dashedBranch=True,
-                                 dashedBranchLengthProportion=0.15,
+                                 dashedBranchLengthProportion=0.15*0.5,
                                  dashedBranchTextProportion=1,
                                  firtColour=(0,255,0)
                                  )
@@ -1321,8 +1341,8 @@ smallDemoBoard15 = SmallDemoBoard(sceneAnimator=sceneAnimator, x=board14And15x, 
                                                ['white_pawn', None, 'white_pawn'],
                                                ['white_rook', None, 'white_bishop']],
                                   text="Distance: 1",
-                                 branchInfoList=[BranchInfo('a2->c2', 'solid', 0.8),
-                                                 BranchInfo('c3->b1', 'solid', 0.8)],
+                                 branchInfoList=[BranchInfo('c1->b1', 'solid', 0.8),
+                                                 BranchInfo('b3->b2', 'solid', 0.8)],
                                  horizontalSpacingBetweenLines=depth1horizontalSpacingBetweenLinesB,
                                  verticalSpacingBetweenBoards=depth2verticalSpacingBetweenBoards,
                                  squareCoordinateTextScale=1.5,
@@ -1330,7 +1350,7 @@ smallDemoBoard15 = SmallDemoBoard(sceneAnimator=sceneAnimator, x=board14And15x, 
                                  xPerimeterSpacingFromTop=xPerimeterSpacingFromTop,
                                  videoWidth=videoWidth, videoHeight=videoHeight,
                                  dashedBranch=True,
-                                 dashedBranchLengthProportion=0.15,
+                                 dashedBranchLengthProportion=0.15*0.5,
                                  dashedBranchTextProportion=1,
                                  firtColour=(0,255,0),
                                  secondColour=(0,0,255)
@@ -1353,7 +1373,7 @@ smallDemoBoard15.drawInBoardOutline(startTime=currentTimeInAnimation, drawDurati
 
 
 # Expanding board 13
-numberOfFlashes = 5
+numberOfFlashes = 3
 flashDuration = 1
 for i in range(numberOfFlashes):
     smallDemoBoard13.colourFlash(startTime=currentTimeInAnimation, drawDuration=flashDuration, holdDuration=0,
@@ -1440,7 +1460,7 @@ smallDemoBoard16 = SmallDemoBoard(sceneAnimator=sceneAnimator, x=board16And17x, 
                                  xPerimeterSpacingFromTop=xPerimeterSpacingFromTop,
                                  videoWidth=videoWidth, videoHeight=videoHeight,
                                  dashedBranch=True,
-                                 dashedBranchLengthProportion=0.15,
+                                 dashedBranchLengthProportion=0.15*0.5,
                                  dashedBranchTextProportion=1,
                                  firtColour=(0,255,0),
                                  secondColour=(0,0,255)
@@ -1461,13 +1481,16 @@ smallDemoBoard17 = SmallDemoBoard(sceneAnimator=sceneAnimator, x=board16And17x, 
                                  xPerimeterSpacingFromTop=xPerimeterSpacingFromTop,
                                  videoWidth=videoWidth, videoHeight=videoHeight,
                                  dashedBranch=True,
-                                 dashedBranchLengthProportion=0.15,
+                                 dashedBranchLengthProportion=0.15*0.5,
                                  dashedBranchTextProportion=1,
                                  firtColour=(0,255,0),
                                  secondColour=(0,0,255)
                                  )
 entireAnimationMover.addEntityToMoveList(smallDemoBoard17)
 
+
+# 4.49 #################################################################################################################
+print(currentTimeInAnimation)
 #Drawing in board 14 and 15
 preDrawHoldTime = 3/tempTimeDiv
 currentTimeInAnimation = currentTimeInAnimation + preDrawHoldTime
@@ -1488,7 +1511,7 @@ smallDemoBoard17.drawInBoardOutline(startTime=currentTimeInAnimation, drawDurati
 
 
 # Expanding board 15
-numberOfFlashes = 5
+numberOfFlashes = 3
 flashDuration = 1
 for i in range(numberOfFlashes):
     smallDemoBoard15.colourFlash(startTime=currentTimeInAnimation, drawDuration=flashDuration, holdDuration=0,
@@ -1539,7 +1562,9 @@ drawTextDuration = 1/tempTimeDiv
 smallDemoBoard16.drawInMainText(startTime=currentTimeInAnimation, drawDuration=drawTextDuration, holdDuration=videoDuration)
 currentTimeInAnimation += drawTextDuration
 
+currentTimeInAnimation += 25
 # Tracing back up the tree
+redrawBranchTextTime = currentTimeInAnimation - 2
 print(currentTimeInAnimation)
 traceBackDrawDuration = 1
 smallDemoBoard15.drawInTraceBack(startTime=currentTimeInAnimation, drawDuration=traceBackDrawDuration, holdDuration=videoDuration, lineIndex=1)
@@ -1556,7 +1581,6 @@ smallDemoBoard2.drawInTraceBack(startTime=currentTimeInAnimation, drawDuration=t
 currentTimeInAnimation += traceBackDrawDuration
 smallDemoBoard1.drawInTraceBack(startTime=currentTimeInAnimation, drawDuration=traceBackDrawDuration, holdDuration=videoDuration, lineIndex=1)
 currentTimeInAnimation += traceBackDrawDuration
-
 
 # Move everything up to make room for the rest of the animation
 moveDuration = 6
