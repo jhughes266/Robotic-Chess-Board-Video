@@ -633,14 +633,14 @@ class PieceValueSum:
         for i, primitive in enumerate(self.__pieceImagePrimitives):
             drawPieceAndTextAnimation = PrimitiveAnimation(startLocation=[0.0, 0.0], endLocation=[0.0, 0.0],
                                                          startDrawProportion=0, endDrawProportion=1,
-                                                         startTime=backgroundDrawDuration + i * pieceAndTextDrawDuration,
-                                                         endTime=backgroundDrawDuration + (i+1) * pieceAndTextDrawDuration,
+                                                         startTime=startTime + backgroundDrawDuration + i * pieceAndTextDrawDuration,
+                                                         endTime=startTime + backgroundDrawDuration + (i+1) * pieceAndTextDrawDuration,
                                                          fps=self.__fps, frameWidth=self.__videoWidth,
                                                          frameHeight=self.__videoHeight)
 
             holdPieceAndTextAnimation = PrimitiveAnimation(startLocation=[0.0, 0.0], endLocation=[0.0, 0.0],
                                                          startDrawProportion=1, endDrawProportion=1,
-                                                         startTime=backgroundDrawDuration + (i+1) * pieceAndTextDrawDuration,
+                                                         startTime=startTime + backgroundDrawDuration + (i+1) * pieceAndTextDrawDuration,
                                                          endTime=videoDuration,
                                                          fps=self.__fps, frameWidth=self.__videoWidth,
                                                          frameHeight=self.__videoHeight)
@@ -658,9 +658,9 @@ class PieceValueSum:
 videoWidth = int(3840)
 videoHeight = int(2160)
 fps = 30
-videoDuration = 8
+videoDuration = 22
 sceneAnimator = SceneAnimation(videoWidth=videoWidth, videoHeight=videoHeight, fps=fps, videoDuration=videoDuration,
-                               outputFile='27.mp4')
+                               outputFile='4.27.mp4')
 
 
 textX = 0.075
@@ -700,20 +700,17 @@ smallDemoBoard1 = SmallDemoBoard(sceneAnimator=sceneAnimator, x=0.2, y=0.4, squa
                                  secondColour=(0,0,255),
                                  dashedLineText='Other Actions')
 
-currentTimeInAnimation = 0
 
-drawDuration = 2
-smallDemoBoard1.drawInChessSquare(startTime=currentTimeInAnimation, drawDuration=drawDuration, holdDuration=videoDuration)
-smallDemoBoard1.drawInPieces(startTime=currentTimeInAnimation, drawDuration=drawDuration, holdDuration=videoDuration)
-smallDemoBoard1.drawInBoardOutline(startTime=currentTimeInAnimation, drawDuration=drawDuration, holdDuration=videoDuration, startDrawProportion=0.0,
+drawDuration = 1
+smallDemoBoard1.drawInChessSquare(startTime=1, drawDuration=drawDuration, holdDuration=videoDuration)
+smallDemoBoard1.drawInPieces(startTime=1, drawDuration=drawDuration, holdDuration=videoDuration)
+smallDemoBoard1.drawInBoardOutline(startTime=1, drawDuration=drawDuration, holdDuration=videoDuration, startDrawProportion=0.0,
                                    endDrawProportion=0.3333)
 
-currentTimeInAnimation += 2
 
 pieceValues = PieceValueSum(sceneAnimator=sceneAnimator, topLeftY=0.2, topLeftX=0.35, backGroundSqaureWidth=0.6, backGroundSqaureHeight=.4, videoWidth=videoWidth, videoHeight=videoHeight, fps=fps)
-pieceValues.drawIn(startTime=0, backgroundDrawDuration=2, pieceAndTextDrawDuration=0.125, videoDuration=videoDuration)
+pieceValues.drawIn(startTime=0, backgroundDrawDuration=2.0, pieceAndTextDrawDuration=0.125, videoDuration=videoDuration)
 
 
 smallDemoBoard1.drawInMainText(startTime=6, drawDuration=1, holdDuration=videoDuration)
-currentTimeInAnimation += drawDuration
 sceneAnimator.renderAnimation()
