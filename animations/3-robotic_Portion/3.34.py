@@ -1088,7 +1088,7 @@ def graduallCarriageSlowDown(twoAxisRobot, startTime, duration, startX, endX, st
 
 videoWidth = 3840
 videoHeight = 2160
-fps = 30
+fps = 60
 videoDuration = 20
 sceneAnimator = SceneAnimation(videoWidth=videoWidth, videoHeight=videoHeight, fps=fps, videoDuration=videoDuration, outputFile='3.34.mp4')
 

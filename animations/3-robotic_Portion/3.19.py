@@ -1003,7 +1003,7 @@ class NumberedAxes:
 
 videoWidth = 3840
 videoHeight = 2160
-fps = 30
+fps = 60
 videoDuration = 25
 sceneAnimator = SceneAnimation(videoWidth=videoWidth, videoHeight=videoHeight, fps=fps, videoDuration=videoDuration, outputFile='3.19.mp4')
 

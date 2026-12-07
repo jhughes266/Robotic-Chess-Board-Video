@@ -657,7 +657,7 @@ class PieceValueSum:
 
 videoWidth = int(3840)
 videoHeight = int(2160)
-fps = 30
+fps = 60
 videoDuration = 22
 sceneAnimator = SceneAnimation(videoWidth=videoWidth, videoHeight=videoHeight, fps=fps, videoDuration=videoDuration,
                                outputFile='4.27.mp4')

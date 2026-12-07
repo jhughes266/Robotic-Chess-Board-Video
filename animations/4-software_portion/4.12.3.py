@@ -397,7 +397,7 @@ class Stylus:
 
 videoWidth = 3840
 videoHeight = 2160
-fps = 30
+fps = 60
 videoDuration = 30
 sceneAnimator = SceneAnimation(videoWidth=videoWidth, videoHeight=videoHeight, fps=fps, videoDuration=videoDuration, outputFile='4.12.3.mp4')
 camera1Image = [[[0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0]],

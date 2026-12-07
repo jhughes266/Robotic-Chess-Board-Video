@@ -101,7 +101,7 @@ class PieceValues:
 
 videoWidth = int(3840)
 videoHeight = int(2160)
-fps = 30
+fps = 60
 videoDuration = 15
 sceneAnimator = SceneAnimation(videoWidth=videoWidth, videoHeight=videoHeight, fps=fps, videoDuration=videoDuration,
                                outputFile='4.26.mp4')

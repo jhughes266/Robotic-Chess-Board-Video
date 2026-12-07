@@ -86,7 +86,7 @@ class ClickHeightLine:
 
 videoWidth = int(3840)
 videoHeight = int(2160)
-fps = 30
+fps = 60
 videoDuration = 25
 sceneAnimator = SceneAnimation(videoWidth=videoWidth, videoHeight=videoHeight, fps=fps, videoDuration=videoDuration,
                                outputFile='4.15.mp4')

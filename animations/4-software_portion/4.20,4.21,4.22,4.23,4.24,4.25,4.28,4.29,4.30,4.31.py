@@ -470,7 +470,7 @@ class Message:
 
 videoWidth = 3840
 videoHeight = 2160
-fps = 30
+fps = 60
 videoDuration = 230
 sceneAnimator = SceneAnimation(videoWidth=videoWidth, videoHeight=videoHeight, fps=fps, videoDuration=videoDuration,
                                outputFile='4.20,4.21,4.22,4.23,4.24,4.25,4.28,4.29,4.30,4.31.mp4')

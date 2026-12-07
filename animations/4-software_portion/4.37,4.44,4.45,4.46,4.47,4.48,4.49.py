@@ -575,7 +575,7 @@ class EntireAnimationMover:
 
 videoWidth = int(3840)
 videoHeight = int(2160)
-fps = 30
+fps = 60
 videoDuration = 300
 sceneAnimator = SceneAnimation(videoWidth=videoWidth, videoHeight=videoHeight, fps=fps, videoDuration=videoDuration,
                                outputFile='4.37,4.44,4.45,4.46,4.47,4.48,4.49.mp4')

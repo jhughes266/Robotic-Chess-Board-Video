@@ -918,7 +918,7 @@ class Arrow:
 
 videoWidth = 3840
 videoHeight = 2160
-fps = 30
+fps = 60
 videoDuration = 30
 sceneAnimator = SceneAnimation(videoWidth=videoWidth, videoHeight=videoHeight, fps=fps, videoDuration=videoDuration, outputFile='3.6,3.7,3.8,3.9,3.10.mp4')
 

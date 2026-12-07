@@ -3,7 +3,7 @@ from animation_tools.primative_animation import *
 from animation_tools.scene_animation import *
 videoWidth = 3840
 videoHeight = 2160
-fps = 30
+fps = 60
 videoDuration = 25
 
 
