@@ -576,7 +576,7 @@ videoHeight = int(2160)
 fps = 30
 videoDuration = 18
 sceneAnimator = SceneAnimation(videoWidth=videoWidth, videoHeight=videoHeight, fps=fps, videoDuration=videoDuration,
-                               outputFile='42,43.mp4')
+                               outputFile='4.42,4.43.mp4')
 
 entireAnimationMover = EntireAnimationMover(sceneAnimator)
 
@@ -707,20 +707,20 @@ pieceMoveDuration = 1
 textDrawDuration = 1
 divingLineDrawDuration = 2
 # Draw in the initial board state
-initialBoard.drawInChessSquare(startTime=currentTimeInAnimation, drawDuration=boardDrawDuration, holdDuration=videoDuration)
-initialBoard.drawInPieces(startTime=currentTimeInAnimation, drawDuration=boardDrawDuration, holdDuration=videoDuration)
-initialBoard.drawInMainText(startTime=currentTimeInAnimation, drawDuration=boardDrawDuration, holdDuration=videoDuration)
-currentTimeInAnimation += boardDrawDuration
+initialBoard.drawInChessSquare(startTime=currentTimeInAnimation + 1, drawDuration=boardDrawDuration, holdDuration=videoDuration)
+initialBoard.drawInPieces(startTime=currentTimeInAnimation + 1, drawDuration=boardDrawDuration, holdDuration=videoDuration)
+initialBoard.drawInMainText(startTime=currentTimeInAnimation + 1, drawDuration=boardDrawDuration, holdDuration=videoDuration)
+#currentTimeInAnimation += boardDrawDuration
 
 # Draw in the goal board state
-goalBoard.drawInChessSquare(startTime=currentTimeInAnimation, drawDuration=boardDrawDuration, holdDuration=videoDuration)
-goalBoard.drawInPieces(startTime=currentTimeInAnimation, drawDuration=boardDrawDuration, holdDuration=videoDuration)
-goalBoard.drawInMainText(startTime=currentTimeInAnimation, drawDuration=boardDrawDuration, holdDuration=videoDuration)
-currentTimeInAnimation += boardDrawDuration
+goalBoard.drawInChessSquare(startTime=currentTimeInAnimation + 2, drawDuration=boardDrawDuration, holdDuration=videoDuration)
+goalBoard.drawInPieces(startTime=currentTimeInAnimation + 2, drawDuration=boardDrawDuration, holdDuration=videoDuration)
+goalBoard.drawInMainText(startTime=currentTimeInAnimation + 2, drawDuration=boardDrawDuration, holdDuration=videoDuration)
+#currentTimeInAnimation += boardDrawDuration
 
 # Draw in the diving line
-dividingLine.drawInText(startTime=currentTimeInAnimation, drawDuration=divingLineDrawDuration, holdDuration=videoDuration)
-currentTimeInAnimation += divingLineDrawDuration
+dividingLine.drawInText(startTime=currentTimeInAnimation + 3, drawDuration=divingLineDrawDuration, holdDuration=videoDuration)
+currentTimeInAnimation += 3 + divingLineDrawDuration
 # Draw in the board for the night
 knightBoard.drawInChessSquare(startTime=currentTimeInAnimation, drawDuration=boardDrawDuration, holdDuration=videoDuration)
 knightBoard.drawInPieces(startTime=currentTimeInAnimation, drawDuration=boardDrawDuration, holdDuration=videoDuration)
