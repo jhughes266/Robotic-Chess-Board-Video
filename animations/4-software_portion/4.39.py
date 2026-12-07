@@ -505,9 +505,9 @@ class SmallDemoBoard:
 videoWidth = int(3840)
 videoHeight = int(2160)
 fps = 30
-videoDuration = 10
+videoDuration = 15
 sceneAnimator = SceneAnimation(videoWidth=videoWidth, videoHeight=videoHeight, fps=fps, videoDuration=videoDuration,
-                               outputFile='39.mp4')
+                               outputFile='4.39.mp4')
 
 
 textX = 0.075
@@ -573,15 +573,15 @@ smallDemoBoard2 = SmallDemoBoard(sceneAnimator=sceneAnimator, x=goalX, y=0.4, sq
 currentTimeInAnimation = 0
 
 drawDuration = 2
-smallDemoBoard1.drawInChessSquare(startTime=currentTimeInAnimation, drawDuration=drawDuration, holdDuration=videoDuration)
-smallDemoBoard1.drawInPieces(startTime=currentTimeInAnimation, drawDuration=drawDuration, holdDuration=videoDuration)
-smallDemoBoard1.drawInMainText(startTime=currentTimeInAnimation, drawDuration=drawDuration, holdDuration=videoDuration)
+smallDemoBoard1.drawInChessSquare(startTime=currentTimeInAnimation + 5.45, drawDuration=drawDuration, holdDuration=videoDuration)
+smallDemoBoard1.drawInPieces(startTime=currentTimeInAnimation + 5.45, drawDuration=drawDuration, holdDuration=videoDuration)
+smallDemoBoard1.drawInMainText(startTime=currentTimeInAnimation + 5.45, drawDuration=drawDuration, holdDuration=videoDuration)
 
 
 currentTimeInAnimation += drawDuration
-smallDemoBoard2.drawInChessSquare(startTime=currentTimeInAnimation, drawDuration=drawDuration, holdDuration=videoDuration)
-smallDemoBoard2.drawInPieces(startTime=currentTimeInAnimation, drawDuration=drawDuration, holdDuration=videoDuration)
-smallDemoBoard2.drawInMainText(startTime=currentTimeInAnimation, drawDuration=drawDuration, holdDuration=videoDuration)
+smallDemoBoard2.drawInChessSquare(startTime=currentTimeInAnimation + 8.15, drawDuration=drawDuration, holdDuration=videoDuration)
+smallDemoBoard2.drawInPieces(startTime=currentTimeInAnimation + 8.15, drawDuration=drawDuration, holdDuration=videoDuration)
+smallDemoBoard2.drawInMainText(startTime=currentTimeInAnimation + 8.15, drawDuration=drawDuration, holdDuration=videoDuration)
 
 currentTimeInAnimation += drawDuration
 sceneAnimator.renderAnimation()
