@@ -62,7 +62,7 @@ videoHeight = int(2160)
 fps = 30
 videoDuration = 5
 sceneAnimator = SceneAnimation(videoWidth=videoWidth, videoHeight=videoHeight, fps=fps, videoDuration=videoDuration,
-                               outputFile='1.mp4')
+                               outputFile='5.1.mp4')
 
 message = Message(sceneAnimator, 0.5, 0.4, 'Bringing Everything Together', (255,255,255), videoWidth, videoHeight, fps, scale=7)
 
