@@ -574,9 +574,9 @@ class EntireAnimationMover:
 videoWidth = int(3840)
 videoHeight = int(2160)
 fps = 30
-videoDuration = 8
+videoDuration = 10
 sceneAnimator = SceneAnimation(videoWidth=videoWidth, videoHeight=videoHeight, fps=fps, videoDuration=videoDuration,
-                               outputFile='41.mp4')
+                               outputFile='4.41.mp4')
 
 entireAnimationMover = EntireAnimationMover(sceneAnimator)
 
@@ -623,7 +623,7 @@ smallDemoBoard2 = SmallDemoBoard(sceneAnimator=sceneAnimator, x=board1x, y=board
                                               ['white_pawn', 'white_pawn', 'white_pawn'],
                                               ['white_rook', 'white_knight', 'white_bishop']],
                                  text="New Board State",
-                                 branchInfoList=[BranchInfo('c1->c2', 'solid', 0.6)],
+                                 branchInfoList=[BranchInfo('b2->b3', 'solid', 0.6)],
                                  horizontalSpacingBetweenLines=depth1horizontalSpacingBetweenLinesB,
                                  verticalSpacingBetweenBoards=depth1verticalSpacingBetweenBoards,
                                  squareCoordinateTextScale=1.5,
@@ -640,7 +640,7 @@ entireAnimationMover.addEntityToMoveList(smallDemoBoard2)
 
 
 
-currentTimeInAnimation = 0
+currentTimeInAnimation = 1
 #Draw in the first 3 chess boards 1 will be the root the others will be transported down branches
 tempTimeDiv = 4
 drawDuration = 2/tempTimeDiv
@@ -657,7 +657,7 @@ smallDemoBoard2.drawInBoardOutline(startTime=currentTimeInAnimation, drawDuratio
 
 
 
-
+currentTimeInAnimation += 1
 # Board 2 move to place
 moveDuration = 2
 smallDemoBoard2.movePiece(startX=1, startY=1, endX=1, endY=0, startTime=currentTimeInAnimation, duration=moveDuration)
@@ -677,5 +677,6 @@ currentTimeInAnimation += branchDrawDuration
 # Draw in board 2 text
 smallDemoBoard2.drawInMainText(startTime=currentTimeInAnimation, drawDuration=drawDuration, holdDuration=videoDuration)
 
+print(currentTimeInAnimation)
 
 sceneAnimator.renderAnimation()
