@@ -576,7 +576,7 @@ videoHeight = int(2160)
 fps = 30
 videoDuration = 20
 sceneAnimator = SceneAnimation(videoWidth=videoWidth, videoHeight=videoHeight, fps=fps, videoDuration=videoDuration,
-                               outputFile='50.mp4')
+                               outputFile='4.50.mp4')
 
 entireAnimationMover = EntireAnimationMover(sceneAnimator)
 
@@ -610,10 +610,10 @@ initialBoard = SmallDemoBoard(sceneAnimator=sceneAnimator, x=0.5, y=0.40, square
                               dashedLineText='')
 entireAnimationMover.addEntityToMoveList(initialBoard)
 
-currentTimeInAnimation = 0
+currentTimeInAnimation = 1
 #Draw in the first 3 chess boards 1 will be the root the others will be transported down branches
 
-boardDrawDuration = 1
+boardDrawDuration = 2
 pieceMoveDuration = 2
 textDrawDuration = 1
 divingLineDrawDuration = 2
@@ -622,6 +622,10 @@ initialBoard.drawInChessSquare(startTime=currentTimeInAnimation, drawDuration=bo
 initialBoard.drawInPieces(startTime=currentTimeInAnimation, drawDuration=boardDrawDuration, holdDuration=videoDuration)
 initialBoard.drawInMainText(startTime=currentTimeInAnimation, drawDuration=boardDrawDuration, holdDuration=videoDuration)
 currentTimeInAnimation += boardDrawDuration
+print(currentTimeInAnimation)
+
+currentTimeInAnimation += (6.50 - currentTimeInAnimation)
+print(currentTimeInAnimation)
 
 initialBoard.movePiece(startX=1, startY=1, endX=1, endY=0, startTime=currentTimeInAnimation, duration=pieceMoveDuration)
 currentTimeInAnimation += pieceMoveDuration
