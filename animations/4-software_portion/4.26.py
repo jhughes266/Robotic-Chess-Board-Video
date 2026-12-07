@@ -102,12 +102,12 @@ class PieceValues:
 videoWidth = int(3840)
 videoHeight = int(2160)
 fps = 30
-videoDuration = 10
+videoDuration = 15
 sceneAnimator = SceneAnimation(videoWidth=videoWidth, videoHeight=videoHeight, fps=fps, videoDuration=videoDuration,
-                               outputFile='26.mp4')
+                               outputFile='4.26.mp4')
 
 pieceValues = PieceValues(sceneAnimator=sceneAnimator, topLeftY=0.1, topLeftX=0.2, backGroundSqaureWidth=0.6, backGroundSqaureHeight=.7, videoWidth=videoWidth, videoHeight=videoHeight, fps=fps)
-pieceValues.drawIn(startTime=0, backgroundDrawDuration=2, pieceAndTextDrawDuration=0.125, videoDuration=videoDuration)
+pieceValues.drawIn(startTime=1, backgroundDrawDuration=2, pieceAndTextDrawDuration=0.125, videoDuration=videoDuration)
 
 
 
