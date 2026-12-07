@@ -525,9 +525,9 @@ class SmallDemoBoard:
 videoWidth = int(3840)
 videoHeight = int(2160)
 fps = 30
-videoDuration = 10
+videoDuration = 24
 sceneAnimator = SceneAnimation(videoWidth=videoWidth, videoHeight=videoHeight, fps=fps, videoDuration=videoDuration,
-                               outputFile='40-2.mp4')
+                               outputFile='4.40.1.mp4')
 
 
 textX = 0.075
@@ -549,8 +549,8 @@ depth2verticalSpacingBetweenBoards=1.5 * squareWidth * (videoWidth / videoHeight
 
 smallDemoBoard1 = SmallDemoBoard(sceneAnimator=sceneAnimator, x=0.5, y=0.4, squareWidth=squareWidth,
                                  pieceLayout=[[None, None, None],
-                                              [None, 'white_pawn', 'white_pawn'],
-                                              ['white_rook', 'white_knight', 'white_bishop']],
+                                              [None, 'white_pawn', None],
+                                              ['white_rook', None, 'white_bishop']],
                                  text="Current Board State",
                                  branchInfoList=[BranchInfo('c3->b1', 'solid', 0.6),
                                                  BranchInfo('c2->a2', 'solid', 0.6)
@@ -567,25 +567,51 @@ smallDemoBoard1 = SmallDemoBoard(sceneAnimator=sceneAnimator, x=0.5, y=0.4, squa
                                  secondColour=(0,0,255),
                                  dashedLineText='Other Actions')
 
-currentTimeInAnimation = 1
+currentTimeInAnimation = 0
 # draw in board
 drawDuration = 2
 smallDemoBoard1.drawInChessSquare(startTime=currentTimeInAnimation, drawDuration=drawDuration, holdDuration=videoDuration)
 smallDemoBoard1.drawInPieces(startTime=currentTimeInAnimation, drawDuration=drawDuration, holdDuration=videoDuration)
-currentTimeInAnimation += drawDuration + 2
+#currentTimeInAnimation += drawDuration
 
+# up, down, up
+moveDuration = 1
+smallDemoBoard1.movePiece(startX=1, startY=1, endX=1, endY=0, startTime=currentTimeInAnimation+8, duration=moveDuration)
+#currentTimeInAnimation += moveDuration
+smallDemoBoard1.movePiece(startX=1, startY=0, endX=1, endY=1, startTime=currentTimeInAnimation+9, duration=moveDuration)
+#currentTimeInAnimation += moveDuration
+smallDemoBoard1.movePiece(startX=1, startY=1, endX=1, endY=2, startTime=currentTimeInAnimation+10, duration=moveDuration)
+#currentTimeInAnimation += moveDuration
+smallDemoBoard1.movePiece(startX=1, startY=2, endX=1, endY=1, startTime=currentTimeInAnimation+11, duration=moveDuration)
+#currentTimeInAnimation += moveDuration
 
+#left, right, right, right , left
+smallDemoBoard1.movePiece(startX=1, startY=1, endX=0, endY=1, startTime=currentTimeInAnimation+13, duration=moveDuration)
+#currentTimeInAnimation += moveDuration
+smallDemoBoard1.movePiece(startX=0, startY=1, endX=1, endY=1, startTime=currentTimeInAnimation+14, duration=moveDuration)
+#currentTimeInAnimation += moveDuration
+smallDemoBoard1.movePiece(startX=1, startY=1, endX=2, endY=1, startTime=currentTimeInAnimation+15, duration=moveDuration)
+#currentTimeInAnimation += moveDuration
+smallDemoBoard1.movePiece(startX=2, startY=1, endX=1, endY=1, startTime=currentTimeInAnimation+16, duration=moveDuration)
+#currentTimeInAnimation += moveDuration
 
+# diagonal ban
+crossDrawDuration = 1
+#currentTimeInAnimation += crossDrawDuration
+
+moveDuration = 1
+smallDemoBoard1.movePiece(startX=1, startY=1, endX=0, endY=0, startTime=currentTimeInAnimation+18, duration=moveDuration)
+#currentTimeInAnimation += moveDuration
+smallDemoBoard1.movePiece(startX=0, startY=0, endX=1, endY=1, startTime=currentTimeInAnimation+19, duration=moveDuration)
+#currentTimeInAnimation += moveDuration
 
 
 #collision ban
-moveDuration = 1
-smallDemoBoard1.movePiece(startX=1, startY=1, endX=2, endY=1, startTime=currentTimeInAnimation, duration=moveDuration)
-currentTimeInAnimation += moveDuration
+#smallDemoBoard1.movePiece(startX=1, startY=2, endX=1, endY=1, startTime=currentTimeInAnimation, duration=moveDuration)
+##currentTimeInAnimation += moveDuration
 
-crossDrawDuration = 2
-smallDemoBoard1.drawInCross(startTime=3, drawDuration=crossDrawDuration , holdDuration=videoDuration)
-currentTimeInAnimation += crossDrawDuration
+smallDemoBoard1.drawInCross(startTime=17.5, drawDuration=crossDrawDuration , holdDuration=videoDuration)
+#currentTimeInAnimation += crossDrawDuration
 
 print(currentTimeInAnimation)
 sceneAnimator.renderAnimation()
